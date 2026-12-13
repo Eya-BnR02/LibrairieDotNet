@@ -1,0 +1,37 @@
+@{
+    ViewData["Title"] = "Mon espace";
+    var name = User.Identity?.Name;
+}
+
+<div class="page-header">
+    <div>
+        <h1>Bienvenue</h1>
+        <div class="sub">@name</div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card-soft stat-tile">
+            <span class="icon-tile"><i class="bi bi-arrow-left-right"></i></span>
+            <div><div class="value">0</div><div class="label">Locations en cours</div></div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card-soft stat-tile">
+            <span class="icon-tile"><i class="bi bi-bag"></i></span>
+            <div><div class="value">0</div><div class="label">Achats</div></div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card-soft stat-tile">
+            <span class="icon-tile"><i class="bi bi-tablet-landscape"></i></span>
+            <div><div class="value">0</div><div class="label">Livres numériques</div></div>
+        </div>
+    </div>
+</div>
+
+<div class="card-soft empty-state">
+    <i class="bi bi-journal-bookmark"></i>
+    Vos locations, vos achats et votre bibliothèque numérique apparaîtront ici.
+</div>

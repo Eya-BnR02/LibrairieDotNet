@@ -1,0 +1,11 @@
+@{
+    ViewData["Title"] = "Accès refusé";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="empty-state py-5">
+    <i class="bi bi-shield-lock text-danger"></i>
+    <h1 class="h3">Accès refusé</h1>
+    <p>Vous n'avez pas les droits nécessaires pour consulter cette page.</p>
+    <a class="btn btn-brand" asp-area="" asp-controller="Home" asp-action="Index">Retour à l'accueil</a>
+</div>

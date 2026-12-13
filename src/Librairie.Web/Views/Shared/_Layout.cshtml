@@ -1,0 +1,72 @@
+@{
+    var ctrl = ViewContext.RouteData.Values["controller"]?.ToString();
+    var area = ViewContext.RouteData.Values["area"]?.ToString();
+    string Active(string controller) => string.IsNullOrEmpty(area) && ctrl == controller ? "active" : "";
+}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] · Librairie</title>
+    <partial name="_Styles" />
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark site-nav">
+            <div class="container">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    <i class="bi bi-book-half logo-mark me-2"></i>Librairie
+                </a>
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                        aria-controls="mainNav" aria-expanded="false" aria-label="Menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link @Active("Home")" asp-area="" asp-controller="Home" asp-action="Index">Accueil</a>
+                        </li>
+                        <partial name="_NavCatalogue" />
+                    </ul>
+                    <partial name="_LoginPartial" />
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container flex-grow-1 py-4 py-lg-5">
+        <partial name="_Alerts" />
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer pt-5 pb-4 mt-auto">
+        <div class="container">
+            <div class="row g-4 pb-4">
+                <div class="col-md-5">
+                    <div class="font-title fs-4 text-white mb-2"><i class="bi bi-book-half text-accent me-2"></i>Librairie</div>
+                    <p class="mb-0 small">Achetez ou louez des livres papier et numériques, et suivez vos locations en ligne.</p>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="text-white fw-semibold mb-2">Navigation</div>
+                    <ul class="list-unstyled small mb-0">
+                        <li class="mb-1"><a asp-area="" asp-controller="Home" asp-action="Index">Accueil</a></li>
+                        <li class="mb-1"><a asp-area="" asp-controller="Account" asp-action="Login">Connexion</a></li>
+                        <li><a asp-area="" asp-controller="Account" asp-action="Register">Inscription</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-4">
+                    <div class="text-white fw-semibold mb-2">Projet</div>
+                    <p class="small mb-0">Développement web .NET · TEK-UP<br />Équipe de 4 étudiants</p>
+                </div>
+            </div>
+            <div class="border-top border-secondary border-opacity-25 pt-3 small text-center">
+                &copy; @DateTime.Now.Year Librairie. Projet universitaire.
+            </div>
+        </div>
+    </footer>
+
+    <partial name="_ScriptsBase" />
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

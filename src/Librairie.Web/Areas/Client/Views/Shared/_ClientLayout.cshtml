@@ -1,0 +1,35 @@
+@* Layout imbriqué : l'espace client s'affiche dans le layout public, avec un menu latéral. *@
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var ctrl = ViewContext.RouteData.Values["controller"]?.ToString();
+    var area = ViewContext.RouteData.Values["area"]?.ToString();
+    string Active(string controller) => area == "Client" && ctrl == controller ? "active" : "";
+    var onProfile = string.IsNullOrEmpty(area) && ctrl == "Account" ? "active" : "";
+}
+
+<div class="row g-4">
+    <aside class="col-lg-3 col-xl-2">
+        <div class="card-soft p-2">
+            <nav class="list-group client-menu">
+                <a class="list-group-item list-group-item-action @Active("Dashboard")" asp-area="Client" asp-controller="Dashboard" asp-action="Index">
+                    <i class="bi bi-grid"></i>Mon espace
+                </a>
+                @* Chaque membre ajoute ses liens dans SON fichier uniquement. *@
+                <partial name="~/Areas/Client/Views/Shared/_MenuCatalogue.cshtml" />
+                <partial name="~/Areas/Client/Views/Shared/_MenuLocations.cshtml" />
+                <partial name="~/Areas/Client/Views/Shared/_MenuAchats.cshtml" />
+                <a class="list-group-item list-group-item-action @onProfile" asp-area="" asp-controller="Account" asp-action="Profile">
+                    <i class="bi bi-person"></i>Mon profil
+                </a>
+            </nav>
+        </div>
+    </aside>
+    <section class="col-lg-9 col-xl-10">
+        @RenderBody()
+    </section>
+</div>
+
+@section Scripts {
+    @await RenderSectionAsync("Scripts", required: false)
+}

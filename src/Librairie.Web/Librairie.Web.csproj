@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Permet de tourner aussi sur un runtime plus récent (ex. SDK/runtime .NET 11 installé sans le runtime 10) -->
+    <RollForward>Major</RollForward>
+    <UserSecretsId>librairie-web-4f7a2c1e</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Librairie.Application\Librairie.Application.csproj" />
+    <ProjectReference Include="..\Librairie.Infrastructure\Librairie.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

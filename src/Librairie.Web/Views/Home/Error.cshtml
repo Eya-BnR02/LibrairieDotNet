@@ -1,0 +1,11 @@
+@{
+    ViewData["Title"] = "Erreur";
+    var requestId = System.Diagnostics.Activity.Current?.Id ?? Context.TraceIdentifier;
+}
+
+<div class="empty-state py-5">
+    <i class="bi bi-exclamation-triangle text-danger"></i>
+    <h1 class="h3">Une erreur est survenue</h1>
+    <p>Veuillez réessayer. Si le problème continue, communiquez ce code à l'équipe : <code>@requestId</code></p>
+    <a class="btn btn-brand" asp-area="" asp-controller="Home" asp-action="Index">Retour à l'accueil</a>
+</div>

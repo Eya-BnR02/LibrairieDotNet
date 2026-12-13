@@ -1,0 +1,74 @@
+@model ProfileViewModel
+@{
+    ViewData["Title"] = "Mon profil";
+    Layout = User.IsInRole(Roles.Admin) || User.IsInRole(Roles.Employe)
+        ? "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml"
+        : "~/Areas/Client/Views/Shared/_ClientLayout.cshtml";
+    var firstName = Model.FirstName ?? string.Empty;
+    var initial = firstName.Length > 0 ? firstName[..1] : "?";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Mon profil</h1>
+        <div class="sub">Vos informations personnelles et votre sécurité.</div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card-soft p-4">
+            <div class="d-flex align-items-center gap-3 mb-4">
+                <span class="avatar" style="width:3.4rem;height:3.4rem;font-size:1.3rem;">@initial</span>
+                <div>
+                    <div class="fw-semibold">@Model.FirstName @Model.LastName</div>
+                    <div class="text-muted small">@Model.Email</div>
+                </div>
+            </div>
+
+            <form asp-action="Profile" method="post" novalidate>
+                <div asp-validation-summary="ModelOnly"></div>
+
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label asp-for="Email" class="form-label"></label>
+                        <input asp-for="Email" class="form-control" readonly />
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="FirstName" class="form-label"></label>
+                        <input asp-for="FirstName" class="form-control" />
+                        <span asp-validation-for="FirstName" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="LastName" class="form-label"></label>
+                        <input asp-for="LastName" class="form-control" />
+                        <span asp-validation-for="LastName" class="text-danger small"></span>
+                    </div>
+                    <div class="col-12">
+                        <label asp-for="PhoneNumber" class="form-label"></label>
+                        <input asp-for="PhoneNumber" type="tel" class="form-control" />
+                        <div class="form-text">Si vous changez de numéro, un nouveau code SMS vous sera demandé.</div>
+                        <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <div class="mt-4 text-end">
+                    <button type="submit" class="btn btn-brand px-4">Enregistrer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card-soft p-4">
+            <div class="icon-tile mb-3"><i class="bi bi-shield-lock"></i></div>
+            <h2 class="h5">Sécurité</h2>
+            <p class="text-muted small">Changez votre mot de passe régulièrement.</p>
+            <a class="btn btn-outline-brand w-100" asp-action="ChangePassword">Changer mon mot de passe</a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,36 @@
+@using Microsoft.Extensions.Hosting
+@model string
+@inject Microsoft.Extensions.Configuration.IConfiguration Config
+@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment Env
+@{
+    ViewData["Title"] = "Vérifiez votre e-mail";
+    var smsStep = !(bool.TryParse(Config["Verification:AutoConfirmPhone"], out var autoPhone) && autoPhone);
+    var smtpOn = bool.TryParse(Config["Smtp:Enabled"], out var smtpValue) && smtpValue;
+    var devShortcut = Env.IsDevelopment() && !smtpOn;
+    var instruction = smsStep
+        ? "Cliquez dessus pour activer votre compte, puis vous recevrez un code par SMS."
+        : "Cliquez dessus pour activer votre compte.";
+}
+
+<div class="text-center">
+    <i class="bi bi-envelope-check auth-status-icon text-accent"></i>
+    <h1 class="auth-title">Vérifiez votre e-mail</h1>
+    <p class="auth-sub">
+        Nous avons envoyé un lien de confirmation à <strong>@Model</strong>.
+        @instruction
+    </p>
+
+    @if (devShortcut)
+    {
+        <div class="alert alert-warning text-start small">
+            <strong><i class="bi bi-tools me-1"></i>Mode développement</strong> : aucun e-mail n'est réellement envoyé.
+            <a class="btn btn-accent w-100 mt-2" asp-action="DevConfirm" asp-route-email="@Model">Confirmer mon compte maintenant</a>
+        </div>
+    }
+
+    <form asp-action="ResendConfirmation" method="post" class="mb-3">
+        <input type="hidden" name="email" value="@Model" />
+        <button type="submit" class="btn btn-outline-brand">Renvoyer l'e-mail</button>
+    </form>
+    <a asp-action="Login" class="small">Retour à la connexion</a>
+</div>

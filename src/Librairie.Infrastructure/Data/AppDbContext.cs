@@ -1,0 +1,28 @@
+using Librairie.Domain.Entities;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
+
+namespace Librairie.Infrastructure.Data;
+
+public class AppDbContext : IdentityDbContext<ApplicationUser>
+{
+    public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
+
+    // Chaque module ajoute ses DbSet ici (une ligne par entité) :
+    // public DbSet<Livre> Livres => Set<Livre>();          // Catalogue
+    // public DbSet<Location> Locations => Set<Location>(); // Locations
+    // public DbSet<Commande> Commandes => Set<Commande>(); // Achats
+
+    protected override void OnModelCreating(ModelBuilder builder)
+    {
+        base.OnModelCreating(builder);
+
+        builder.Entity<ApplicationUser>(e =>
+        {
+            e.Property(u => u.FirstName).HasMaxLength(60);
+            e.Property(u => u.LastName).HasMaxLength(60);
+        });
+
+        // Les configurations de chaque module : builder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
+    }
+}

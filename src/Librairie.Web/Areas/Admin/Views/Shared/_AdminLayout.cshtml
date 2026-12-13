@@ -1,0 +1,90 @@
+@{
+    var ctrl = ViewContext.RouteData.Values["controller"]?.ToString();
+    var area = ViewContext.RouteData.Values["area"]?.ToString();
+    string Active(string controller) => area == "Admin" && ctrl == controller ? "active" : "";
+
+    var userName = User.Identity?.Name ?? string.Empty;
+    var initial = userName.Length > 0 ? userName[..1] : "?";
+    var roleLabel = User.IsInRole(Roles.Admin) ? "Administrateur" : "Employé";
+}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] · Administration</title>
+    <partial name="_Styles" />
+</head>
+<body>
+    <div class="admin-shell">
+        <aside class="sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="adminSidebar" aria-labelledby="adminSidebarLabel">
+            <div class="offcanvas-body">
+                <div class="sidebar-inner">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <a class="brand" id="adminSidebarLabel" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
+                            <i class="bi bi-book-half logo-mark me-1"></i>Librairie
+                            <small>Administration</small>
+                        </a>
+                        <button type="button" class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#adminSidebar" aria-label="Fermer"></button>
+                    </div>
+
+                    <ul class="nav flex-column mt-4">
+                        <li class="nav-item">
+                            <a class="nav-link @Active("Dashboard")" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
+                                <i class="bi bi-speedometer2"></i> Tableau de bord
+                            </a>
+                        </li>
+
+                        @if (User.IsInRole(Roles.Admin))
+                        {
+                            <li class="nav-section">Comptes</li>
+                            <li class="nav-item">
+                                <a class="nav-link @Active("Users")" asp-area="Admin" asp-controller="Users" asp-action="Index">
+                                    <i class="bi bi-people"></i> Utilisateurs
+                                </a>
+                            </li>
+                        }
+
+                        @* Chaque membre ajoute ses liens dans SON fichier uniquement. *@
+                        <partial name="~/Areas/Admin/Views/Shared/_MenuCatalogue.cshtml" />
+                        <partial name="~/Areas/Admin/Views/Shared/_MenuLocations.cshtml" />
+                        <partial name="~/Areas/Admin/Views/Shared/_MenuAchats.cshtml" />
+                    </ul>
+
+                    <div class="sidebar-foot">
+                        <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index"><i class="bi bi-house"></i> Voir le site</a>
+                        <a class="nav-link" asp-area="" asp-controller="Account" asp-action="Profile"><i class="bi bi-person"></i> Mon profil</a>
+                        <form asp-area="" asp-controller="Account" asp-action="Logout" method="post">
+                            <button type="submit" class="btn btn-link"><i class="bi bi-box-arrow-right"></i> Déconnexion</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <div class="admin-main">
+            <header class="topbar">
+                <button class="btn btn-outline-brand btn-sm d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#adminSidebar" aria-controls="adminSidebar" aria-label="Menu">
+                    <i class="bi bi-list fs-5"></i>
+                </button>
+                <div class="text-muted small d-none d-sm-block">@ViewData["Title"]</div>
+                <div class="ms-auto d-flex align-items-center gap-2">
+                    <div class="text-end lh-sm d-none d-sm-block">
+                        <div class="small fw-semibold">@userName</div>
+                        <div class="text-muted" style="font-size:.74rem;">@roleLabel</div>
+                    </div>
+                    <span class="avatar">@initial</span>
+                </div>
+            </header>
+
+            <main class="admin-content">
+                <partial name="_Alerts" />
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <partial name="_ScriptsBase" />
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

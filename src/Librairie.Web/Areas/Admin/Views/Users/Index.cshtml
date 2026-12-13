@@ -1,0 +1,82 @@
+@model UsersIndexViewModel
+@{
+    ViewData["Title"] = "Utilisateurs";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Utilisateurs</h1>
+        <div class="sub">@Model.Users.Count compte(s) affiché(s)</div>
+    </div>
+    <form method="get" class="d-flex gap-2">
+        <input type="search" name="q" value="@Model.Query" class="form-control" placeholder="Nom ou e-mail" />
+        <button type="submit" class="btn btn-brand" aria-label="Rechercher"><i class="bi bi-search"></i></button>
+    </form>
+</div>
+
+<div class="card-soft overflow-hidden">
+    <div class="table-responsive">
+        <table class="table table-modern align-middle">
+            <thead>
+                <tr>
+                    <th>Utilisateur</th>
+                    <th>Téléphone</th>
+                    <th>Vérifications</th>
+                    <th style="min-width: 200px;">Rôle</th>
+                    <th>Statut</th>
+                    <th class="text-end">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var u in Model.Users)
+                {
+                    var isMe = u.Id == Model.CurrentUserId;
+                    var initial = u.FullName.Length > 0 ? u.FullName[..1] : "?";
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="avatar">@initial</span>
+                                <div>
+                                    <div class="fw-semibold">@u.FullName @(isMe ? "(vous)" : "")</div>
+                                    <div class="small text-muted">@u.Email</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="text-nowrap">@u.PhoneNumber</td>
+                        <td class="text-nowrap">
+                            <span class="badge-soft @(u.EmailConfirmed ? "ok" : "off")" title="E-mail"><i class="bi bi-envelope"></i></span>
+                            <span class="badge-soft @(u.PhoneConfirmed ? "ok" : "off")" title="Téléphone"><i class="bi bi-phone"></i></span>
+                        </td>
+                        <td>
+                            <form asp-action="ChangeRole" method="post" class="d-flex gap-1">
+                                <input type="hidden" name="userId" value="@u.Id" />
+                                <select name="role" class="form-select form-select-sm" disabled="@isMe">
+                                    @foreach (var r in Roles.All)
+                                    {
+                                        <option value="@r" selected="@(r == u.Role)">@r</option>
+                                    }
+                                </select>
+                                <button type="submit" class="btn btn-sm btn-outline-brand" disabled="@isMe">OK</button>
+                            </form>
+                        </td>
+                        <td>
+                            <span class="badge-soft @(u.IsActive ? "ok" : "bad")">@(u.IsActive ? "Actif" : "Désactivé")</span>
+                        </td>
+                        <td class="text-end">
+                            <form asp-action="ToggleActive" method="post">
+                                <input type="hidden" name="userId" value="@u.Id" />
+                                <button type="submit" class="btn btn-sm @(u.IsActive ? "btn-outline-danger" : "btn-outline-success")" disabled="@isMe">
+                                    @(u.IsActive ? "Désactiver" : "Réactiver")
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+                @if (!Model.Users.Any())
+                {
+                    <tr><td colspan="6"><div class="empty-state"><i class="bi bi-people"></i>Aucun utilisateur trouvé.</div></td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

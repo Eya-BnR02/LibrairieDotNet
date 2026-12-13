@@ -1,0 +1,78 @@
+@{
+    ViewData["Title"] = "Accueil";
+    var signedIn = User.Identity?.IsAuthenticated == true;
+    var isStaff = User.IsInRole(Roles.Admin) || User.IsInRole(Roles.Employe);
+}
+
+<section class="hero mb-5">
+    <div class="row align-items-center">
+        <div class="col-lg-8">
+            <div class="kicker mb-3">Librairie en ligne</div>
+            <h1 class="mb-3">Achetez ou louez vos livres, en papier ou en numérique.</h1>
+            <p class="lead mb-4">
+                Découvrez le catalogue, réservez un exemplaire ou lisez en ligne, et suivez chaque location
+                depuis votre espace personnel.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+                @if (signedIn)
+                {
+                    <a class="btn btn-accent btn-lg px-4" asp-area="@(isStaff ? "Admin" : "Client")" asp-controller="Dashboard" asp-action="Index">
+                        Accéder à mon espace
+                    </a>
+                }
+                else
+                {
+                    <a class="btn btn-accent btn-lg px-4" asp-area="" asp-controller="Account" asp-action="Register">Créer un compte</a>
+                    <a class="btn btn-outline-light btn-lg px-4" asp-area="" asp-controller="Account" asp-action="Login">Se connecter</a>
+                }
+            </div>
+        </div>
+        <div class="col-lg-4 d-none d-lg-block text-center">
+            <i class="bi bi-journal-bookmark-fill hero-art"></i>
+        </div>
+    </div>
+</section>
+
+<section class="mb-5">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card-soft feature-card">
+                <div class="icon-tile mb-3"><i class="bi bi-book"></i></div>
+                <h2 class="h5">Livres papier</h2>
+                <p class="text-muted mb-0">Réservez un exemplaire, retirez-le en magasin et suivez la date de retour.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card-soft feature-card">
+                <div class="icon-tile mb-3"><i class="bi bi-tablet-landscape"></i></div>
+                <h2 class="h5">Livres numériques</h2>
+                <p class="text-muted mb-0">Lisez en ligne pendant la durée de votre location, ou achetez-les définitivement.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card-soft feature-card">
+                <div class="icon-tile mb-3"><i class="bi bi-bell"></i></div>
+                <h2 class="h5">Suivi et rappels</h2>
+                <p class="text-muted mb-0">Retrouvez l'historique de vos locations et recevez un rappel avant l'échéance.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="card-soft p-4 p-lg-5">
+    <h2 class="h3 mb-4">Comment ça marche</h2>
+    <div class="row g-4">
+        <div class="col-md-4 d-flex gap-3">
+            <span class="step-num">1</span>
+            <div><div class="fw-semibold">Créez votre compte</div><div class="text-muted small">Confirmez votre e-mail et votre numéro de téléphone.</div></div>
+        </div>
+        <div class="col-md-4 d-flex gap-3">
+            <span class="step-num">2</span>
+            <div><div class="fw-semibold">Choisissez un livre</div><div class="text-muted small">Achat ou location, papier ou numérique.</div></div>
+        </div>
+        <div class="col-md-4 d-flex gap-3">
+            <span class="step-num">3</span>
+            <div><div class="fw-semibold">Suivez vos locations</div><div class="text-muted small">Échéances, prolongations et historique au même endroit.</div></div>
+        </div>
+    </div>
+</section>

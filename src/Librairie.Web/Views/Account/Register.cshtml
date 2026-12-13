@@ -1,0 +1,59 @@
+@model RegisterViewModel
+@inject Microsoft.Extensions.Configuration.IConfiguration Config
+@{
+    ViewData["Title"] = "Inscription";
+    ViewData["Wide"] = true;
+    var smsStep = !(bool.TryParse(Config["Verification:AutoConfirmPhone"], out var autoPhone) && autoPhone);
+}
+
+<h1 class="auth-title">Créer un compte</h1>
+<p class="auth-sub">@(smsStep ? "Un e-mail de confirmation, puis un code par SMS, activeront votre compte." : "Un e-mail de confirmation activera votre compte.")</p>
+
+<form asp-action="Register" method="post" novalidate>
+    <div asp-validation-summary="ModelOnly"></div>
+
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label asp-for="FirstName" class="form-label"></label>
+            <input asp-for="FirstName" class="form-control" autocomplete="given-name" autofocus />
+            <span asp-validation-for="FirstName" class="text-danger small"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="LastName" class="form-label"></label>
+            <input asp-for="LastName" class="form-control" autocomplete="family-name" />
+            <span asp-validation-for="LastName" class="text-danger small"></span>
+        </div>
+        <div class="col-12">
+            <label asp-for="Email" class="form-label"></label>
+            <input asp-for="Email" type="email" class="form-control" autocomplete="email" />
+            <span asp-validation-for="Email" class="text-danger small"></span>
+        </div>
+        <div class="col-12">
+            <label asp-for="PhoneNumber" class="form-label"></label>
+            <input asp-for="PhoneNumber" type="tel" class="form-control" placeholder="+216 12 345 678" autocomplete="tel" />
+            <div class="form-text">Format international, avec l'indicatif du pays.</div>
+            <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="Password" class="form-label"></label>
+            <input asp-for="Password" class="form-control" autocomplete="new-password" />
+            <div class="form-text">8 caractères minimum : majuscule, minuscule et chiffre.</div>
+            <span asp-validation-for="Password" class="text-danger small"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="ConfirmPassword" class="form-label"></label>
+            <input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" />
+            <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-brand w-100 py-2 mt-4">Créer mon compte</button>
+</form>
+
+<p class="text-center text-muted mt-4 mb-0">
+    Déjà inscrit ? <a asp-action="Login" class="fw-semibold">Se connecter</a>
+</p>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

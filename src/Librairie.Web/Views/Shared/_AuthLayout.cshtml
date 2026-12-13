@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] · Librairie</title>
+    <partial name="_Styles" />
+</head>
+<body>
+    <div class="auth-shell">
+        <aside class="auth-aside d-none d-lg-flex">
+            <a class="brand" asp-area="" asp-controller="Home" asp-action="Index">
+                <i class="bi bi-book-half logo-mark me-2"></i>Librairie
+            </a>
+
+            <div>
+                <h2>Lisez plus.<br />Dépensez moins.</h2>
+                <p class="lead fs-6 mt-3 mb-0" style="color:#e6d9c8;">
+                    Achetez ou louez vos livres, papier ou numériques, et suivez chaque location depuis votre espace.
+                </p>
+                <ul>
+                    <li><i class="bi bi-book"></i> Livres papier et numériques</li>
+                    <li><i class="bi bi-arrow-left-right"></i> Suivi des locations et des échéances</li>
+                    <li><i class="bi bi-shield-check"></i> Compte vérifié par e-mail et SMS</li>
+                </ul>
+            </div>
+
+            <small style="color:#bfae9c;">&copy; @DateTime.Now.Year Librairie</small>
+        </aside>
+
+        <main class="auth-main">
+            <div class="auth-box @(ViewData["Wide"] is true ? "wide" : "")">
+                <a class="auth-brand-mobile d-lg-none" asp-area="" asp-controller="Home" asp-action="Index">
+                    <i class="bi bi-book-half text-accent me-2"></i>Librairie
+                </a>
+                <partial name="_Alerts" />
+                @RenderBody()
+            </div>
+        </main>
+    </div>
+
+    <partial name="_ScriptsBase" />
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
