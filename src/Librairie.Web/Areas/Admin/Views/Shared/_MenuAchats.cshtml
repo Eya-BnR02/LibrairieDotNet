@@ -1,4 +1,10 @@
-@* Menu admin du module Achats (Amine). Exemple :
+@{
+    var c = ViewContext.RouteData.Values["controller"]?.ToString();
+    string On(string controller) => c == controller ? "active" : "";
+}
 <li class="nav-section">Ventes</li>
-<li class="nav-item"><a class="nav-link" asp-area="Admin" asp-controller="Commandes" asp-action="Index"><i class="bi bi-bag"></i> Commandes</a></li>
-*@
+<li class="nav-item"><a class="nav-link @On("Commandes")" asp-area="Admin" asp-controller="Commandes" asp-action="Index"><i class="bi bi-bag"></i> Commandes</a></li>
+@if (User.IsInRole(Roles.Admin))
+{
+    <li class="nav-item"><a class="nav-link @On("Statistiques")" asp-area="Admin" asp-controller="Statistiques" asp-action="Index"><i class="bi bi-bar-chart"></i> Statistiques</a></li>
+}

@@ -1,0 +1,60 @@
+@using Librairie.Application.Interfaces
+@using Librairie.Domain.Entities
+@using static Librairie.Web.ViewModels.AffichageAchats
+@model StatistiquesViewModel
+@{
+    ViewData["Title"] = "Statistiques";
+    var max = Math.Max(1m, Model.Revenus.Max(r => r.Montant));
+}
+
+<div class="page-header"><h1>Statistiques des ventes</h1></div>
+
+<div class="row g-3 mb-4">
+    @foreach (var (icone, valeur, libelle) in new[]
+    {
+        ("bi-cash-stack", Dt(Model.RevenusDuMois), "Revenus du mois"),
+        ("bi-bag", Model.CommandesDuMois.ToString(), "Commandes du mois"),
+        ("bi-shop", Model.ARetirer.ToString(), "À retirer en magasin"),
+        ("bi-people", Model.Utilisateurs.ToString(), "Utilisateurs")
+    })
+    {
+        <div class="col-sm-6 col-xl-3">
+            <div class="card-soft stat-tile">
+                <span class="icon-tile"><i class="bi @icone"></i></span>
+                <div><div class="value">@valeur</div><div class="label">@libelle</div></div>
+            </div>
+        </div>
+    }
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-7">
+        <div class="card-soft p-3 h-100">
+            <h2 class="h5">Revenus sur 6 mois</h2>
+            @foreach (var r in Model.Revenus)
+            {
+                <div class="d-flex align-items-center gap-2 mb-2 small">
+                    <span style="width:4.5rem">@r.Mois</span>
+                    <div class="progress flex-grow-1" role="img" aria-label="@r.Mois : @Dt(r.Montant)">
+                        <div class="progress-bar" style="width:@((int)(r.Montant * 100 / max))%"></div>
+                    </div>
+                    <span class="text-end" style="width:7rem">@Dt(r.Montant)</span>
+                </div>
+            }
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="card-soft p-3 h-100">
+            <h2 class="h5">Livres les plus vendus</h2>
+            @if (Model.MeilleuresVentes.Count == 0)
+            {
+                <p class="text-muted mb-0">Aucune vente pour le moment.</p>
+            }
+            @foreach (var v in Model.MeilleuresVentes)
+            {
+                <div class="d-flex justify-content-between"><span>@v.Titre</span><strong>@v.Quantite</strong></div>
+            }
+        </div>
+    </div>
+</div>
+<p class="text-muted small mt-3">Les livres les plus loués et les locations en retard seront ajoutés avec le module Locations.</p>

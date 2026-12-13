@@ -1,0 +1,19 @@
+@using Librairie.Application.Interfaces
+@using Librairie.Domain.Entities
+@using static Librairie.Web.ViewModels.AffichageAchats
+@model Commande
+@{ ViewData["Title"] = $"Commande n° {Model.Id}"; }
+
+<div class="page-header">
+    <div><h1>Commande n° @Model.Id</h1><span class="badge @Badge(Model.Statut)">@Libelle(Model.Statut)</span></div>
+    <a class="btn btn-outline-brand" asp-action="Facture" asp-route-id="@Model.Id"><i class="bi bi-receipt me-1"></i>Facture</a>
+</div>
+
+<div class="card-soft p-3">
+    @foreach (var l in Model.Lignes)
+    {
+        <div class="d-flex justify-content-between"><span>@l.Quantite × @l.Titre (@Libelle(l.Format))</span><span>@Dt(l.SousTotal)</span></div>
+    }
+    <hr />
+    <div class="d-flex justify-content-between fw-semibold"><span>Total</span><span>@Dt(Model.Total)</span></div>
+</div>
