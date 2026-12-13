@@ -1,0 +1,45 @@
+@using Librairie.Application.Interfaces
+@using Librairie.Domain.Entities
+@using static Librairie.Web.ViewModels.AffichageAchats
+@model Commande
+@{
+    Layout = null; // Page seule, pour une impression propre.
+}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Facture F-@Model.Id.ToString("D5")</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.min.css" />
+    <style>@@media print { .no-print { display: none; } }</style>
+</head>
+<body class="container py-4" style="max-width:800px">
+    <div class="d-flex justify-content-between">
+        <div><h1 class="h3">Librairie</h1><div class="text-muted small">Projet universitaire · paiement simulé</div></div>
+        <div class="text-end">
+            <h2 class="h5">Facture F-@Model.Id.ToString("D5")</h2>
+            <div>@Model.DateCommande.ToLocalTime().ToString("dd/MM/yyyy")</div>
+        </div>
+    </div>
+    <p class="mt-4"><strong>Client :</strong> @Model.Utilisateur?.FullName<br />@Model.Utilisateur?.Email</p>
+    @if (!Model.EstActive)
+    {
+        <div class="alert alert-secondary">Commande @Libelle(Model.Statut).ToLower()</div>
+    }
+    <table class="table">
+        <thead><tr><th>Livre</th><th>Format</th><th class="text-end">Prix</th><th class="text-end">Qté</th><th class="text-end">Montant</th></tr></thead>
+        <tbody>
+            @foreach (var l in Model.Lignes)
+            {
+                <tr><td>@l.Titre</td><td>@Libelle(l.Format)</td><td class="text-end">@Dt(l.PrixUnitaire)</td><td class="text-end">@l.Quantite</td><td class="text-end">@Dt(l.SousTotal)</td></tr>
+            }
+        </tbody>
+        <tfoot><tr><th colspan="4" class="text-end">Total</th><th class="text-end">@Dt(Model.Total)</th></tr></tfoot>
+    </table>
+    <div class="no-print d-flex gap-2">
+        <button class="btn btn-dark" onclick="window.print()">Imprimer</button>
+        <a class="btn btn-outline-secondary" asp-action="Details" asp-route-id="@Model.Id">Retour</a>
+    </div>
+</body>
+</html>

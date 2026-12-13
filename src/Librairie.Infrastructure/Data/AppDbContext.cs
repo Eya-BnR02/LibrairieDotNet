@@ -11,7 +11,10 @@ public class AppDbContext : IdentityDbContext<ApplicationUser>
     // Chaque module ajoute ses DbSet ici (une ligne par entité) :
     // public DbSet<Livre> Livres => Set<Livre>();          // Catalogue
     // public DbSet<Location> Locations => Set<Location>(); // Locations
-    // public DbSet<Commande> Commandes => Set<Commande>(); // Achats
+    // Achats
+    public DbSet<Commande> Commandes => Set<Commande>();
+    public DbSet<LigneCommande> LignesCommande => Set<LigneCommande>();
+    public DbSet<LignePanier> LignesPanier => Set<LignePanier>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
@@ -23,6 +26,7 @@ public class AppDbContext : IdentityDbContext<ApplicationUser>
             e.Property(u => u.LastName).HasMaxLength(60);
         });
 
-        // Les configurations de chaque module : builder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
+        // Les configurations de chaque module :
+        builder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
     }
 }

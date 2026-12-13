@@ -1,3 +1,9 @@
-@* Menu client du module Achats (Amine). Exemple :
-<a class="list-group-item list-group-item-action" asp-area="Client" asp-controller="Commandes" asp-action="Index"><i class="bi bi-bag"></i>Mes commandes</a>
-*@
+@{
+    var c = ViewContext.RouteData.Values["controller"]?.ToString();
+    var a = ViewContext.RouteData.Values["action"]?.ToString();
+    string On(bool actif) => actif ? "active" : "";
+}
+<a class="list-group-item list-group-item-action @On(c == "Boutique")" asp-area="Client" asp-controller="Boutique" asp-action="Index"><i class="bi bi-shop"></i>Boutique</a>
+<a class="list-group-item list-group-item-action @On(c == "Panier")" asp-area="Client" asp-controller="Panier" asp-action="Index"><i class="bi bi-cart"></i>Mon panier</a>
+<a class="list-group-item list-group-item-action @On(c == "Commandes" && a != "Bibliotheque")" asp-area="Client" asp-controller="Commandes" asp-action="Index"><i class="bi bi-bag"></i>Mes commandes</a>
+<a class="list-group-item list-group-item-action @On(a == "Bibliotheque")" asp-area="Client" asp-controller="Commandes" asp-action="Bibliotheque"><i class="bi bi-tablet-landscape"></i>Ma bibliothèque</a>
