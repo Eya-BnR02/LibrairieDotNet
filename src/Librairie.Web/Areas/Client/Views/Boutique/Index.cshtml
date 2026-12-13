@@ -1,0 +1,27 @@
+@using Librairie.Application.Interfaces
+@using Librairie.Domain.Entities
+@using static Librairie.Web.ViewModels.AffichageAchats
+@model IReadOnlyList<ArticleCatalogue>
+@{ ViewData["Title"] = "Boutique"; }
+
+<div class="page-header">
+    <div><h1>Boutique</h1><div class="sub">Livres de démonstration, en attendant le catalogue.</div></div>
+</div>
+
+<div class="row g-3">
+    @foreach (var a in Model)
+    {
+        <div class="col-md-6 col-xl-4">
+            <div class="card-soft p-3 h-100 d-flex flex-column">
+                <div class="fw-semibold">@a.Titre</div>
+                <div class="text-muted small">@a.Auteur · @Libelle(a.Format)</div>
+                <div class="fs-5 my-2">@Dt(a.Prix)</div>
+                <form asp-controller="Panier" asp-action="Ajouter" method="post" class="mt-auto">
+                    <input type="hidden" name="livreId" value="@a.LivreId" />
+                    <input type="hidden" name="format" value="@a.Format" />
+                    <button type="submit" class="btn btn-brand btn-sm"><i class="bi bi-cart-plus me-1"></i>Ajouter</button>
+                </form>
+            </div>
+        </div>
+    }
+</div>

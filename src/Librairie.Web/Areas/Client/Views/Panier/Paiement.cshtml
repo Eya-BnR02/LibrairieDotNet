@@ -1,0 +1,51 @@
+@using Librairie.Application.Interfaces
+@using Librairie.Domain.Entities
+@using static Librairie.Web.ViewModels.AffichageAchats
+@model PaiementViewModel
+@{ ViewData["Title"] = "Paiement"; }
+
+<div class="page-header">
+    <div><h1>Paiement</h1><div class="sub">Paiement simulé : aucune carte réelle n'est débitée.</div></div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card-soft p-3">
+            <h2 class="h5">Récapitulatif</h2>
+            @foreach (var a in Model.Articles)
+            {
+                <div class="d-flex justify-content-between small"><span>@a.Quantite × @a.Article.Titre (@Libelle(a.Article.Format))</span><span>@Dt(a.SousTotal)</span></div>
+            }
+            <hr />
+            <div class="d-flex justify-content-between fw-semibold"><span>Total</span><span>@Dt(Model.Total)</span></div>
+            @if (Model.Articles.Any(a => a.Article.Format == FormatLivre.Papier))
+            {
+                <p class="small text-muted mt-3 mb-0"><i class="bi bi-shop me-1"></i>Les livres papier sont à retirer en magasin.</p>
+            }
+        </div>
+    </div>
+    <div class="col-md-6">
+        <form asp-action="Paiement" method="post" class="card-soft p-3">
+            <div class="alert alert-info small">Carte de test : <strong>4242 4242 4242 4242</strong>, date future, CVC au choix.</div>
+            <input type="hidden" name="totalAffiche" value="@Model.Total.ToString(System.Globalization.CultureInfo.InvariantCulture)" />
+            <div class="mb-3">
+                <label asp-for="NumeroCarte" class="form-label"></label>
+                <input asp-for="NumeroCarte" class="form-control" autocomplete="off" inputmode="numeric" />
+                <span asp-validation-for="NumeroCarte" class="text-danger small"></span>
+            </div>
+            <div class="row g-2 mb-3">
+                <div class="col-7">
+                    <label asp-for="Expiration" class="form-label"></label>
+                    <input asp-for="Expiration" class="form-control" placeholder="12/28" autocomplete="off" />
+                    <span asp-validation-for="Expiration" class="text-danger small"></span>
+                </div>
+                <div class="col-5">
+                    <label asp-for="Cvc" class="form-label"></label>
+                    <input asp-for="Cvc" class="form-control" autocomplete="off" inputmode="numeric" />
+                    <span asp-validation-for="Cvc" class="text-danger small"></span>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-brand w-100">Payer @Dt(Model.Total)</button>
+        </form>
+    </div>
+</div>

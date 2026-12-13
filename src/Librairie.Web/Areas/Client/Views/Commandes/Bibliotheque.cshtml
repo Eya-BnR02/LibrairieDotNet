@@ -1,0 +1,29 @@
+@using Librairie.Application.Interfaces
+@using Librairie.Domain.Entities
+@using static Librairie.Web.ViewModels.AffichageAchats
+@model List<LigneCommande>
+@{ ViewData["Title"] = "Ma bibliothèque"; }
+
+<div class="page-header">
+    <div><h1>Ma bibliothèque</h1><div class="sub">Vos livres numériques achetés, en accès permanent.</div></div>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="card-soft empty-state"><i class="bi bi-tablet-landscape"></i>Aucun livre numérique pour le moment.</div>
+}
+else
+{
+    <div class="row g-3">
+        @foreach (var l in Model)
+        {
+            <div class="col-md-4">
+                <div class="card-soft p-3">
+                    <div class="fw-semibold">@l.Titre</div>
+                    <div class="small text-muted">Acheté le @l.Commande!.DateCommande.ToLocalTime().ToString("dd/MM/yyyy")</div>
+                    @* Le bouton « Lire » viendra avec le lecteur du module Catalogue. *@
+                </div>
+            </div>
+        }
+    </div>
+}

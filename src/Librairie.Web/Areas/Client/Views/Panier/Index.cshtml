@@ -1,0 +1,60 @@
+@using Librairie.Application.Interfaces
+@using Librairie.Domain.Entities
+@using static Librairie.Web.ViewModels.AffichageAchats
+@model List<ArticlePanier>
+@{ ViewData["Title"] = "Mon panier"; }
+
+<div class="page-header"><h1>Mon panier</h1></div>
+
+@if (Model.Count == 0)
+{
+    <div class="card-soft empty-state">
+        <i class="bi bi-cart"></i>Votre panier est vide.<br />
+        <a asp-controller="Boutique" asp-action="Index">Voir la boutique</a>
+    </div>
+}
+else
+{
+    <div class="card-soft p-3">
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead><tr><th>Livre</th><th>Prix</th><th>Quantité</th><th>Sous-total</th><th></th></tr></thead>
+                <tbody>
+                    @foreach (var a in Model)
+                    {
+                        <tr>
+                            <td><div class="fw-semibold">@a.Article.Titre</div><div class="small text-muted">@Libelle(a.Article.Format)</div></td>
+                            <td>@Dt(a.Article.Prix)</td>
+                            <td>
+                                @if (a.Article.Format == FormatLivre.Papier)
+                                {
+                                    <form asp-action="Modifier" method="post" class="d-flex gap-1">
+                                        <input type="hidden" name="ligneId" value="@a.LigneId" />
+                                        <input type="number" name="quantite" value="@a.Quantite" min="1" max="10" class="form-control form-control-sm" style="width:5rem" aria-label="Quantité" />
+                                        <button type="submit" class="btn btn-outline-brand btn-sm">OK</button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <span>1</span>
+                                }
+                            </td>
+                            <td>@Dt(a.SousTotal)</td>
+                            <td class="text-end">
+                                <form asp-action="Modifier" method="post">
+                                    <input type="hidden" name="ligneId" value="@a.LigneId" />
+                                    <input type="hidden" name="quantite" value="0" />
+                                    <button type="submit" class="btn btn-outline-danger btn-sm" aria-label="Retirer"><i class="bi bi-trash"></i></button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div class="fs-5">Total : <strong>@Dt(Model.Sum(a => a.SousTotal))</strong></div>
+            <a class="btn btn-brand" asp-action="Paiement">Valider la commande</a>
+        </div>
+    </div>
+}
