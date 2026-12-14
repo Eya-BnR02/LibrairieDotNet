@@ -1,0 +1,82 @@
+@using Librairie.Domain.Entities
+@using static Librairie.Web.ViewModels.AffichageLocations
+@model LocationsAdminViewModel
+@{ ViewData["Title"] = "Suivi des locations"; }
+
+<div class="page-header">
+    <h1>Suivi des locations</h1>
+    <form asp-action="Verifier" method="post">
+        <button type="submit" class="btn btn-outline-brand">Vérifier les échéances</button>
+    </form>
+</div>
+
+@* Filtres : « Validée » = à retirer, « En cours », « En retard »... *@
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-5"><input name="q" value="@Model.Query" class="form-control" placeholder="Livre, nom ou e-mail" /></div>
+    <div class="col-md-4">
+        <select name="statut" class="form-select" aria-label="Statut">
+            <option value="">Tous les statuts</option>
+            @foreach (var s in Enum.GetValues<StatutLocation>())
+            {
+                <option value="@s" selected="@(Model.Statut == s)">@Libelle(s)</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-3"><button type="submit" class="btn btn-brand w-100">Filtrer</button></div>
+</form>
+
+@if (Model.Locations.Count == 0)
+{
+    <div class="card-soft empty-state"><i class="bi bi-arrow-left-right"></i>Aucune location.</div>
+}
+else
+{
+    <div class="card-soft p-3 table-responsive">
+        <table class="table align-middle mb-0">
+            <thead><tr><th>N°</th><th>Client</th><th>Livre</th><th>Statut</th><th>Retour prévu</th><th>Pénalité</th><th>Actions</th></tr></thead>
+            <tbody>
+                @foreach (var l in Model.Locations)
+                {
+                    var papier = l.Format == FormatLivre.Papier;
+                    <tr>
+                        <td>@l.Id</td>
+                        <td>@l.Utilisateur?.FullName<div class="small text-muted">@l.Utilisateur?.Email</div></td>
+                        <td>@l.Titre<div class="small text-muted">@AffichageAchats.Libelle(l.Format)</div></td>
+                        <td><span class="badge @Badge(l.Statut)">@Libelle(l.Statut)</span></td>
+                        <td>@Jour(l.DateEcheance)</td>
+                        <td>@(l.PenaliteDue > 0 ? AffichageAchats.Dt(l.PenaliteDue) : "—")</td>
+                        <td>
+                            <div class="d-flex flex-wrap gap-1">
+                                @* Seuls les boutons autorisés pour le statut actuel sont affichés *@
+                                @if (l.Statut == StatutLocation.Demandee)
+                                {
+                                    <form asp-action="Valider" asp-route-id="@l.Id" method="post"><button class="btn btn-sm btn-brand">Valider</button></form>
+                                }
+                                @if (l.Statut == StatutLocation.Validee)
+                                {
+                                    <form asp-action="Retirer" asp-route-id="@l.Id" method="post"><button class="btn btn-sm btn-brand">Retrait</button></form>
+                                }
+                                @if (l.Statut is StatutLocation.Demandee or StatutLocation.Validee)
+                                {
+                                    <form asp-action="Annuler" asp-route-id="@l.Id" method="post"><button class="btn btn-sm btn-outline-danger">Annuler</button></form>
+                                }
+                                @if (papier && l.Statut is StatutLocation.EnCours or StatutLocation.EnRetard)
+                                {
+                                    <form asp-action="Retourner" asp-route-id="@l.Id" method="post"><button class="btn btn-sm btn-brand">Retour</button></form>
+                                }
+                                @if (l.PenaliteDue > 0 && l.Statut == StatutLocation.Retournee)
+                                {
+                                    <form asp-action="Encaisser" asp-route-id="@l.Id" method="post"><button class="btn btn-sm btn-outline-brand">Encaisser</button></form>
+                                }
+                                @if (l.PenaliteDue > 0 && User.IsInRole(Roles.Admin))
+                                {
+                                    <form asp-action="AnnulerPenalite" asp-route-id="@l.Id" method="post"><button class="btn btn-sm btn-outline-danger">Annuler pénalité</button></form>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

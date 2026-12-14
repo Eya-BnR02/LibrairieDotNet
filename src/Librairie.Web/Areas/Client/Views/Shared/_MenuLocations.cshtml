@@ -1,3 +1,8 @@
-@* Menu client du module Locations (Dhia). Exemple :
-<a class="list-group-item list-group-item-action" asp-area="Client" asp-controller="Locations" asp-action="Index"><i class="bi bi-arrow-left-right"></i>Mes locations</a>
-*@
+@* Menu client du module Locations (Dhia) *@
+@{
+    var c = ViewContext.RouteData.Values["controller"]?.ToString();
+    var a = ViewContext.RouteData.Values["action"]?.ToString();
+    string On(bool actif) => actif ? "active" : "";
+}
+<a class="list-group-item list-group-item-action @On(c == "Locations" && a == "Louer")" asp-area="Client" asp-controller="Locations" asp-action="Louer"><i class="bi bi-journal-plus"></i>Louer un livre</a>
+<a class="list-group-item list-group-item-action @On(c == "Locations" && a != "Louer")" asp-area="Client" asp-controller="Locations" asp-action="Index"><i class="bi bi-arrow-left-right"></i>Mes locations</a>

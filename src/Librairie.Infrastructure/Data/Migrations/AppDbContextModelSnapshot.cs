@@ -103,6 +103,40 @@ namespace Librairie.Infrastructure.Data.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
+            modelBuilder.Entity("Librairie.Domain.Entities.AttenteLivre", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("DateInscription")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DateNotification")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("LivreId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Titre")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("UtilisateurId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UtilisateurId", "LivreId")
+                        .IsUnique();
+
+                    b.ToTable("AttentesLivres");
+                });
+
             modelBuilder.Entity("Librairie.Domain.Entities.Commande", b =>
                 {
                     b.Property<int>("Id")
@@ -195,6 +229,76 @@ namespace Librairie.Infrastructure.Data.Migrations
                         .IsUnique();
 
                     b.ToTable("LignesPanier");
+                });
+
+            modelBuilder.Entity("Librairie.Domain.Entities.Location", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("DateDemande")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DateEcheance")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DateRetour")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DateRetrait")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("DureeJours")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Format")
+                        .HasColumnType("int");
+
+                    b.Property<int>("LivreId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("Penalite")
+                        .HasPrecision(10, 3)
+                        .HasColumnType("decimal(10,3)");
+
+                    b.Property<bool>("PenaliteAnnulee")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("PenalitePayee")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Prolongee")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("RappelEnvoye")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("Statut")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Titre")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("UtilisateurId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<byte[]>("Version")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UtilisateurId");
+
+                    b.ToTable("Locations");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
@@ -330,6 +434,15 @@ namespace Librairie.Infrastructure.Data.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("Librairie.Domain.Entities.AttenteLivre", b =>
+                {
+                    b.HasOne("Librairie.Domain.Entities.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("UtilisateurId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Librairie.Domain.Entities.Commande", b =>
                 {
                     b.HasOne("Librairie.Domain.Entities.ApplicationUser", "Utilisateur")
@@ -359,6 +472,17 @@ namespace Librairie.Infrastructure.Data.Migrations
                         .HasForeignKey("UtilisateurId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("Librairie.Domain.Entities.Location", b =>
+                {
+                    b.HasOne("Librairie.Domain.Entities.ApplicationUser", "Utilisateur")
+                        .WithMany()
+                        .HasForeignKey("UtilisateurId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Utilisateur");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>

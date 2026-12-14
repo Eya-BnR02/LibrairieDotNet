@@ -20,6 +20,11 @@ public static class DependencyInjection
 
         // Chaque module enregistre ses services ici (ex. services.AddScoped<ILocationService, LocationService>();)
 
+        // Locations
+        services.AddScoped<ICatalogueLocation, CatalogueLocationProvisoire>(); // à remplacer par le catalogue réel
+        services.AddScoped<ILocationService, LocationService>();
+        services.AddHostedService<EcheancesBackgroundService>(); // retards, rappels, expirations
+
         // Achats
         services.AddScoped<ICatalogueService, CatalogueProvisoire>(); // à remplacer par le catalogue réel
         services.AddScoped<IAchatService, AchatService>();
