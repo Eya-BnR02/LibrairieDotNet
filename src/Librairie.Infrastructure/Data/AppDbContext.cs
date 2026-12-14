@@ -10,7 +10,9 @@ public class AppDbContext : IdentityDbContext<ApplicationUser>
 
     // Chaque module ajoute ses DbSet ici (une ligne par entité) :
     // public DbSet<Livre> Livres => Set<Livre>();          // Catalogue
-    // public DbSet<Location> Locations => Set<Location>(); // Locations
+    // Locations
+    public DbSet<Location> Locations => Set<Location>();
+    public DbSet<AttenteLivre> AttentesLivres => Set<AttenteLivre>();
     // Achats
     public DbSet<Commande> Commandes => Set<Commande>();
     public DbSet<LigneCommande> LignesCommande => Set<LigneCommande>();

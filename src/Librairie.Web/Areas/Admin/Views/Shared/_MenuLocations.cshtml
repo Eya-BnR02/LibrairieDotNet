@@ -1,4 +1,6 @@
-@* Menu admin du module Locations (Dhia). Exemple :
+@* Menu admin du module Locations (Dhia) *@
+@{
+    var c = ViewContext.RouteData.Values["controller"]?.ToString();
+}
 <li class="nav-section">Locations</li>
-<li class="nav-item"><a class="nav-link" asp-area="Admin" asp-controller="Locations" asp-action="Index"><i class="bi bi-arrow-left-right"></i> Suivi des locations</a></li>
-*@
+<li class="nav-item"><a class="nav-link @(c == "Locations" ? "active" : "")" asp-area="Admin" asp-controller="Locations" asp-action="Index"><i class="bi bi-arrow-left-right"></i> Suivi des locations</a></li>

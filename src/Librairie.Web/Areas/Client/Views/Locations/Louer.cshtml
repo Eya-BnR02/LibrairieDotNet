@@ -1,0 +1,50 @@
+@using Librairie.Application.Interfaces
+@using Librairie.Domain.Entities
+@using Librairie.Infrastructure.Services
+@model List<OffreLocation>
+@{ ViewData["Title"] = "Louer un livre"; }
+
+<div class="page-header">
+    <div><h1>Louer un livre</h1><div class="sub">@LocationService.Quota locations en cours au maximum.</div></div>
+</div>
+
+<div class="row g-3">
+    @foreach (var o in Model)
+    {
+        var a = o.Article;
+        var numerique = a.Format == FormatLivre.Numerique;
+        <div class="col-md-6 col-xl-4">
+            <div class="card-soft p-3 h-100 d-flex flex-column">
+                <div class="fw-semibold">@a.Titre</div>
+                <div class="text-muted small">@a.Auteur · @AffichageAchats.Libelle(a.Format)</div>
+                <div class="small my-2">@(numerique ? "Accès immédiat" : $"{o.Disponibles} exemplaire(s) disponible(s)")</div>
+
+                @if (o.Disponibles > 0)
+                {
+                    <form asp-action="Louer" method="post" class="mt-auto d-flex gap-2">
+                        <input type="hidden" name="livreId" value="@a.LivreId" />
+                        <input type="hidden" name="format" value="@a.Format" />
+                        <select name="dureeJours" class="form-select form-select-sm" aria-label="Durée">
+                            @foreach (var d in LocationService.Durees)
+                            {
+                                <option value="@d" selected="@(d == 14)">@d jours</option>
+                            }
+                        </select>
+                        <button type="submit" class="btn btn-brand btn-sm">Louer</button>
+                    </form>
+                }
+                else if (o.EnAttente)
+                {
+                    <div class="mt-auto text-muted small">Vous êtes sur la liste d'attente.</div>
+                }
+                else
+                {
+                    <form asp-action="MePrevenir" method="post" class="mt-auto">
+                        <input type="hidden" name="livreId" value="@a.LivreId" />
+                        <button type="submit" class="btn btn-outline-brand btn-sm">Me prévenir</button>
+                    </form>
+                }
+            </div>
+        </div>
+    }
+</div>
