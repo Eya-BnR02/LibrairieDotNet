@@ -1,3 +1,7 @@
-@* Menu client du module Catalogue (Sharaf). Exemple :
-<a class="list-group-item list-group-item-action" asp-area="" asp-controller="Livres" asp-action="Index"><i class="bi bi-book"></i>Catalogue</a>
-*@
+@* Menu client du module Catalogue (Sharaf) *@
+@{
+    var c = ViewContext.RouteData.Values["controller"]?.ToString();
+    var area = ViewContext.RouteData.Values["area"]?.ToString();
+}
+<a class="list-group-item list-group-item-action @(string.IsNullOrEmpty(area) && c == "Livres" ? "active" : "")" asp-area="" asp-controller="Livres" asp-action="Index"><i class="bi bi-book"></i>Catalogue</a>
+<a class="list-group-item list-group-item-action @(area == "Client" && c == "MesLectures" ? "active" : "")" asp-area="Client" asp-controller="MesLectures" asp-action="Index"><i class="bi bi-eye"></i>Mes lectures</a>

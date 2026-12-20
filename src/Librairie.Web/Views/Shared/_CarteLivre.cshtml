@@ -1,0 +1,26 @@
+@using Librairie.Application.Interfaces
+@using static Librairie.Web.ViewModels.AffichageAchats
+@model LivreResume
+<a asp-area="" asp-controller="Livres" asp-action="Details" asp-route-id="@Model.Id" class="text-decoration-none text-reset">
+    <div class="card-soft p-3 h-100 carte-livre d-flex flex-column">
+        @if (Model.Couverture is not null)
+        {
+            <img class="couv mb-3" src="~/uploads/couvertures/@Model.Couverture" alt="Couverture de @Model.Titre" loading="lazy" />
+        }
+        else
+        {
+            <div class="couv mb-3"><i class="bi bi-book"></i></div>
+        }
+        <div class="fw-semibold lh-sm">@Model.Titre</div>
+        <div class="text-muted small mb-1">@Model.Auteur · @Model.Categorie</div>
+        <div class="small mb-2">
+            <partial name="_Etoiles" model="Model.NoteMoyenne ?? 0" />
+            <span class="text-muted">(@Model.NbAvis)</span>
+        </div>
+        <div class="mt-auto">
+            @if (Model.VenduPapier) { <div class="small"><i class="bi bi-book me-1 text-accent"></i>Papier · <strong>@Dt(Model.PrixPapier!.Value)</strong></div> }
+            @if (Model.VenduNumerique) { <div class="small"><i class="bi bi-tablet-landscape me-1 text-accent"></i>Numérique · <strong>@Dt(Model.PrixNumerique!.Value)</strong></div> }
+            @if (Model.LouablePapier || Model.LouableNumerique) { <span class="badge-soft gold mt-1 d-inline-block">Louable</span> }
+        </div>
+    </div>
+</a>

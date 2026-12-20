@@ -1,0 +1,12 @@
+@model Librairie.Domain.Entities.Livre
+@{ ViewData["Title"] = "Lecture : " + Model.Titre; }
+<partial name="_CatalogueStyles" />
+
+<div class="page-header">
+    <div><h1>@Model.Titre</h1><div class="sub">Lecture en ligne</div></div>
+    <a class="btn btn-outline-brand" asp-controller="Livres" asp-action="Details" asp-route-id="@Model.Id"><i class="bi bi-arrow-left me-1"></i>Retour à la fiche</a>
+</div>
+
+<iframe class="pdf-frame" src="@Url.Action("Fichier", "Lecteur", new { id = Model.Id })#toolbar=0&navpanes=0" title="@Model.Titre"></iframe>
+<p class="text-muted small mt-2">Si le livre ne s'affiche pas, votre navigateur ne lit pas les PDF intégrés.
+    <a href="@Url.Action("Fichier", "Lecteur", new { id = Model.Id })" target="_blank" rel="noopener">Ouvrir dans un nouvel onglet</a>.</p>

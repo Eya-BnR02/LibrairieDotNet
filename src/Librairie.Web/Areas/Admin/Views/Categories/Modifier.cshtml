@@ -1,0 +1,14 @@
+@model CategorieFormViewModel
+@{ ViewData["Title"] = "Modifier la catégorie"; }
+
+<div class="page-header"><div><h1>Modifier la catégorie</h1></div><a class="btn btn-outline-brand" asp-action="Index"><i class="bi bi-arrow-left me-1"></i>Retour</a></div>
+
+<form asp-action="Modifier" method="post" class="card-soft p-4" style="max-width:640px">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="Id" />
+    <div class="mb-3"><label asp-for="Nom" class="form-label">Nom</label><input asp-for="Nom" class="form-control" maxlength="80" /><span asp-validation-for="Nom" class="text-danger small"></span></div>
+    <div class="mb-3"><label asp-for="Description" class="form-label">Description</label><textarea asp-for="Description" rows="3" class="form-control" maxlength="500"></textarea><span asp-validation-for="Description" class="text-danger small"></span></div>
+    <button type="submit" class="btn btn-brand">Enregistrer</button>
+</form>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

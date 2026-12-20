@@ -1,0 +1,117 @@
+@model LivreFormViewModel
+@{ ViewData["Title"] = Model.Id == 0 ? "Nouveau livre" : "Modifier le livre"; }
+
+<div class="page-header">
+    <div><h1>@ViewData["Title"]</h1></div>
+    <a class="btn btn-outline-brand" asp-action="Index"><i class="bi bi-arrow-left me-1"></i>Retour</a>
+</div>
+
+<form asp-action="Enregistrer" method="post" enctype="multipart/form-data" class="card-soft p-4">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="Id" />
+
+    <div class="row g-3">
+        <div class="col-md-8">
+            <label asp-for="Titre" class="form-label">Titre</label>
+            <input asp-for="Titre" class="form-control" maxlength="200" />
+            <span asp-validation-for="Titre" class="text-danger small"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="Isbn" class="form-label">ISBN</label>
+            <input asp-for="Isbn" class="form-control" maxlength="20" />
+            <span asp-validation-for="Isbn" class="text-danger small"></span>
+        </div>
+
+        <div class="col-md-6">
+            <label asp-for="AuteurId" class="form-label">Auteur</label>
+            <select asp-for="AuteurId" asp-items="Model.Auteurs" class="form-select"><option value="">Choisir…</option></select>
+            <span asp-validation-for="AuteurId" class="text-danger small"></span>
+            <div class="form-text">L'auteur n'existe pas ? <a asp-controller="Auteurs" asp-action="Index">Ajoutez-le d'abord</a>.</div>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="CategorieId" class="form-label">Catégorie</label>
+            <select asp-for="CategorieId" asp-items="Model.Categories" class="form-select"><option value="">Choisir…</option></select>
+            <span asp-validation-for="CategorieId" class="text-danger small"></span>
+            <div class="form-text"><a asp-controller="Categories" asp-action="Index">Gérer les catégories</a></div>
+        </div>
+
+        <div class="col-12">
+            <label asp-for="Description" class="form-label">Description</label>
+            <textarea asp-for="Description" rows="4" class="form-control" maxlength="4000"></textarea>
+            <span asp-validation-for="Description" class="text-danger small"></span>
+        </div>
+
+        <div class="col-md-4">
+            <label asp-for="Editeur" class="form-label">Éditeur</label>
+            <input asp-for="Editeur" class="form-control" maxlength="120" />
+        </div>
+        <div class="col-md-3">
+            <label asp-for="AnneePublication" class="form-label">Année</label>
+            <input asp-for="AnneePublication" type="number" class="form-control" />
+            <span asp-validation-for="AnneePublication" class="text-danger small"></span>
+        </div>
+        <div class="col-md-3">
+            <label asp-for="Langue" class="form-label">Langue</label>
+            <input asp-for="Langue" class="form-control" maxlength="40" />
+            <span asp-validation-for="Langue" class="text-danger small"></span>
+        </div>
+        <div class="col-md-2">
+            <label asp-for="NbPages" class="form-label">Pages</label>
+            <input asp-for="NbPages" type="number" class="form-control" />
+            <span asp-validation-for="NbPages" class="text-danger small"></span>
+        </div>
+
+        <div class="col-12"><hr class="my-1" /><h2 class="h5 mt-3">Vente et location</h2></div>
+
+        <div class="col-md-6">
+            <label asp-for="PrixPapier" class="form-label">Prix papier (DT)</label>
+            <input asp-for="PrixPapier" class="form-control" inputmode="decimal" placeholder="ex. 24.500" />
+            <span asp-validation-for="PrixPapier" class="text-danger small"></span>
+            <div class="form-text">Laisser vide : non vendu en papier. La location papier dépend des exemplaires (page « Exemplaires »).</div>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="PrixNumerique" class="form-label">Prix numérique (DT)</label>
+            <input asp-for="PrixNumerique" class="form-control" inputmode="decimal" placeholder="ex. 12.000" />
+            <span asp-validation-for="PrixNumerique" class="text-danger small"></span>
+            <div class="form-text">Laisser vide : non vendu en numérique. Un fichier PDF est nécessaire pour vendre ou louer.</div>
+        </div>
+        <div class="col-12">
+            <div class="form-check">
+                <input asp-for="LouableNumerique" class="form-check-input" />
+                <label asp-for="LouableNumerique" class="form-check-label">Le livre numérique peut être loué</label>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <label asp-for="FichierCouverture" class="form-label">Couverture (JPG, PNG, WebP · 2 Mo max)</label>
+            <input asp-for="FichierCouverture" type="file" class="form-control" accept=".jpg,.jpeg,.png,.webp" />
+            <span asp-validation-for="FichierCouverture" class="text-danger small"></span>
+            @if (Model.CouvertureActuelle is not null)
+            {
+                <div class="d-flex align-items-center gap-3 mt-2">
+                    <img src="~/uploads/couvertures/@Model.CouvertureActuelle" alt="Couverture actuelle" style="height:70px;border-radius:.35rem" />
+                    <div class="form-check"><input asp-for="SupprimerCouverture" class="form-check-input" /><label asp-for="SupprimerCouverture" class="form-check-label">Supprimer</label></div>
+                </div>
+            }
+        </div>
+        <div class="col-md-6">
+            <label asp-for="FichierPdf" class="form-label">Livre numérique (PDF · 50 Mo max)</label>
+            <input asp-for="FichierPdf" type="file" class="form-control" accept=".pdf,application/pdf" />
+            <span asp-validation-for="FichierPdf" class="text-danger small"></span>
+            @if (Model.PdfActuel is not null)
+            {
+                <div class="d-flex align-items-center gap-3 mt-2">
+                    <span class="badge-soft ok"><i class="bi bi-file-earmark-pdf me-1"></i>PDF enregistré</span>
+                    <div class="form-check"><input asp-for="SupprimerPdf" class="form-check-input" /><label asp-for="SupprimerPdf" class="form-check-label">Supprimer</label></div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="d-flex gap-2 mt-4">
+        <button type="submit" class="btn btn-brand">Enregistrer</button>
+        <a class="btn btn-outline-brand" asp-action="Index">Annuler</a>
+    </div>
+</form>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

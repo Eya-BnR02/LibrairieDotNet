@@ -1,0 +1,77 @@
+@using Librairie.Domain.Entities
+@model CatalogueIndexViewModel
+@{
+    ViewData["Title"] = "Catalogue";
+    var r = Model.Recherche;
+    var p = Model.Page;
+}
+<partial name="_CatalogueStyles" />
+
+<div class="page-header">
+    <div><h1>Catalogue</h1><div class="sub">@p.Total livre(s)</div></div>
+</div>
+
+<form method="get" class="card-soft p-3 mb-4">
+    <div class="row g-2">
+        <div class="col-lg-4"><input type="search" name="q" value="@r.Q" class="form-control" placeholder="Titre, auteur ou ISBN" aria-label="Recherche" /></div>
+        <div class="col-6 col-lg-2">
+            <select name="categorieId" class="form-select" aria-label="Catégorie">
+                <option value="">Toutes catégories</option>
+                @foreach (var c in Model.Categories) { <option value="@c.Id" selected="@(r.CategorieId == c.Id)">@c.Nom</option> }
+            </select>
+        </div>
+        <div class="col-6 col-lg-2">
+            <select name="auteurId" class="form-select" aria-label="Auteur">
+                <option value="">Tous auteurs</option>
+                @foreach (var a in Model.Auteurs) { <option value="@a.Id" selected="@(r.AuteurId == a.Id)">@a.Nom</option> }
+            </select>
+        </div>
+        <div class="col-6 col-lg-2">
+            <select name="format" class="form-select" aria-label="Format">
+                <option value="">Tous formats</option>
+                <option value="Papier" selected="@(r.Format == FormatLivre.Papier)">Papier</option>
+                <option value="Numerique" selected="@(r.Format == FormatLivre.Numerique)">Numérique</option>
+            </select>
+        </div>
+        <div class="col-6 col-lg-2">
+            <select name="tri" class="form-select" aria-label="Tri">
+                <option value="">Nouveautés</option>
+                <option value="titre" selected="@(r.Tri == "titre")">Titre A-Z</option>
+                <option value="prix" selected="@(r.Tri == "prix")">Prix croissant</option>
+                <option value="note" selected="@(r.Tri == "note")">Mieux notés</option>
+            </select>
+        </div>
+    </div>
+    <div class="d-flex gap-2 mt-3">
+        <button type="submit" class="btn btn-brand"><i class="bi bi-search me-1"></i>Rechercher</button>
+        <a class="btn btn-outline-brand" asp-action="Index">Réinitialiser</a>
+    </div>
+</form>
+
+@if (p.Livres.Count == 0)
+{
+    <div class="card-soft empty-state"><i class="bi bi-book"></i>Aucun livre ne correspond à votre recherche.</div>
+}
+else
+{
+    <div class="row g-3">
+        @foreach (var l in p.Livres)
+        {
+            <div class="col-6 col-md-4 col-lg-3"><partial name="_CarteLivre" model="l" /></div>
+        }
+    </div>
+
+    @if (p.TotalPages > 1)
+    {
+        <nav class="mt-4" aria-label="Pagination">
+            <ul class="pagination justify-content-center flex-wrap">
+                <li class="page-item @(p.Page <= 1 ? "disabled" : "")"><a class="page-link" asp-all-route-data="@(new Dictionary<string, string?> { ["q"] = r.Q, ["categorieId"] = r.CategorieId?.ToString(), ["auteurId"] = r.AuteurId?.ToString(), ["format"] = r.Format?.ToString(), ["tri"] = r.Tri, ["page"] = (p.Page - 1).ToString() })">Précédent</a></li>
+                @for (var i = 1; i <= p.TotalPages; i++)
+                {
+                    <li class="page-item @(i == p.Page ? "active" : "")"><a class="page-link" asp-all-route-data="@(new Dictionary<string, string?> { ["q"] = r.Q, ["categorieId"] = r.CategorieId?.ToString(), ["auteurId"] = r.AuteurId?.ToString(), ["format"] = r.Format?.ToString(), ["tri"] = r.Tri, ["page"] = i.ToString() })">@i</a></li>
+                }
+                <li class="page-item @(p.Page >= p.TotalPages ? "disabled" : "")"><a class="page-link" asp-all-route-data="@(new Dictionary<string, string?> { ["q"] = r.Q, ["categorieId"] = r.CategorieId?.ToString(), ["auteurId"] = r.AuteurId?.ToString(), ["format"] = r.Format?.ToString(), ["tri"] = r.Tri, ["page"] = (p.Page + 1).ToString() })">Suivant</a></li>
+            </ul>
+        </nav>
+    }
+}

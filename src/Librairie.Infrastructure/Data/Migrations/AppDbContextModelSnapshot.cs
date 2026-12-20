@@ -137,6 +137,90 @@ namespace Librairie.Infrastructure.Data.Migrations
                     b.ToTable("AttentesLivres");
                 });
 
+            modelBuilder.Entity("Librairie.Domain.Entities.Auteur", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Biographie")
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<string>("Nom")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Nom");
+
+                    b.ToTable("Auteurs");
+                });
+
+            modelBuilder.Entity("Librairie.Domain.Entities.Avis", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Commentaire")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<DateTime>("Date")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("LivreId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Note")
+                        .HasColumnType("int");
+
+                    b.Property<string>("UtilisateurId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UtilisateurId");
+
+                    b.HasIndex("LivreId", "UtilisateurId")
+                        .IsUnique();
+
+                    b.ToTable("Avis");
+                });
+
+            modelBuilder.Entity("Librairie.Domain.Entities.Categorie", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("Nom")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("nvarchar(80)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Nom")
+                        .IsUnique();
+
+                    b.ToTable("Categories");
+                });
+
             modelBuilder.Entity("Librairie.Domain.Entities.Commande", b =>
                 {
                     b.Property<int>("Id")
@@ -164,6 +248,38 @@ namespace Librairie.Infrastructure.Data.Migrations
                     b.HasIndex("UtilisateurId");
 
                     b.ToTable("Commandes");
+                });
+
+            modelBuilder.Entity("Librairie.Domain.Entities.Exemplaire", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.Property<DateTime>("DateAjout")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Etat")
+                        .HasColumnType("int");
+
+                    b.Property<int>("LivreId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Code")
+                        .IsUnique();
+
+                    b.HasIndex("LivreId");
+
+                    b.ToTable("Exemplaires");
                 });
 
             modelBuilder.Entity("Librairie.Domain.Entities.LigneCommande", b =>
@@ -229,6 +345,84 @@ namespace Librairie.Infrastructure.Data.Migrations
                         .IsUnique();
 
                     b.ToTable("LignesPanier");
+                });
+
+            modelBuilder.Entity("Librairie.Domain.Entities.Livre", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("AnneePublication")
+                        .HasColumnType("int");
+
+                    b.Property<int>("AuteurId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CategorieId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Couverture")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<DateTime>("DateAjout")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(4000)
+                        .HasColumnType("nvarchar(4000)");
+
+                    b.Property<string>("Editeur")
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
+                    b.Property<bool>("EstActif")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("FichierNumerique")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("Isbn")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("Langue")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.Property<bool>("LouableNumerique")
+                        .HasColumnType("bit");
+
+                    b.Property<int?>("NbPages")
+                        .HasColumnType("int");
+
+                    b.Property<decimal?>("PrixNumerique")
+                        .HasPrecision(10, 3)
+                        .HasColumnType("decimal(10,3)");
+
+                    b.Property<decimal?>("PrixPapier")
+                        .HasPrecision(10, 3)
+                        .HasColumnType("decimal(10,3)");
+
+                    b.Property<string>("Titre")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AuteurId");
+
+                    b.HasIndex("CategorieId");
+
+                    b.HasIndex("Titre");
+
+                    b.ToTable("Livres");
                 });
 
             modelBuilder.Entity("Librairie.Domain.Entities.Location", b =>
@@ -443,6 +637,25 @@ namespace Librairie.Infrastructure.Data.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("Librairie.Domain.Entities.Avis", b =>
+                {
+                    b.HasOne("Librairie.Domain.Entities.Livre", "Livre")
+                        .WithMany("Avis")
+                        .HasForeignKey("LivreId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Librairie.Domain.Entities.ApplicationUser", "Utilisateur")
+                        .WithMany()
+                        .HasForeignKey("UtilisateurId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Livre");
+
+                    b.Navigation("Utilisateur");
+                });
+
             modelBuilder.Entity("Librairie.Domain.Entities.Commande", b =>
                 {
                     b.HasOne("Librairie.Domain.Entities.ApplicationUser", "Utilisateur")
@@ -452,6 +665,17 @@ namespace Librairie.Infrastructure.Data.Migrations
                         .IsRequired();
 
                     b.Navigation("Utilisateur");
+                });
+
+            modelBuilder.Entity("Librairie.Domain.Entities.Exemplaire", b =>
+                {
+                    b.HasOne("Librairie.Domain.Entities.Livre", "Livre")
+                        .WithMany("Exemplaires")
+                        .HasForeignKey("LivreId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Livre");
                 });
 
             modelBuilder.Entity("Librairie.Domain.Entities.LigneCommande", b =>
@@ -472,6 +696,25 @@ namespace Librairie.Infrastructure.Data.Migrations
                         .HasForeignKey("UtilisateurId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("Librairie.Domain.Entities.Livre", b =>
+                {
+                    b.HasOne("Librairie.Domain.Entities.Auteur", "Auteur")
+                        .WithMany("Livres")
+                        .HasForeignKey("AuteurId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Librairie.Domain.Entities.Categorie", "Categorie")
+                        .WithMany("Livres")
+                        .HasForeignKey("CategorieId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Auteur");
+
+                    b.Navigation("Categorie");
                 });
 
             modelBuilder.Entity("Librairie.Domain.Entities.Location", b =>
@@ -536,9 +779,26 @@ namespace Librairie.Infrastructure.Data.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("Librairie.Domain.Entities.Auteur", b =>
+                {
+                    b.Navigation("Livres");
+                });
+
+            modelBuilder.Entity("Librairie.Domain.Entities.Categorie", b =>
+                {
+                    b.Navigation("Livres");
+                });
+
             modelBuilder.Entity("Librairie.Domain.Entities.Commande", b =>
                 {
                     b.Navigation("Lignes");
+                });
+
+            modelBuilder.Entity("Librairie.Domain.Entities.Livre", b =>
+                {
+                    b.Navigation("Avis");
+
+                    b.Navigation("Exemplaires");
                 });
 #pragma warning restore 612, 618
         }

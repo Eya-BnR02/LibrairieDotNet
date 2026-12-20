@@ -1,0 +1,11 @@
+@* Affiche une note sur 5 en étoiles. Modèle : double (moyenne ; 0 = pas encore noté). *@
+@model double
+@{
+    var pleines = (int)Math.Round(Model, MidpointRounding.AwayFromZero);
+}
+<span class="etoiles" title="@(Model > 0 ? Model.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) + " / 5" : "Pas encore noté")">
+    @for (var i = 1; i <= 5; i++)
+    {
+        <i class="bi @(i <= pleines ? "bi-star-fill" : "bi-star") @(i <= pleines ? "" : "vide")"></i>
+    }
+</span>
