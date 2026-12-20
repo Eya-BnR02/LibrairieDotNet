@@ -1,4 +1,10 @@
-@* Menu admin du module Catalogue (Sharaf). Exemple :
+@* Menu admin du module Catalogue (Sharaf) *@
+@{
+    var c = ViewContext.RouteData.Values["controller"]?.ToString();
+    string On(string controller) => c == controller ? "active" : "";
+}
 <li class="nav-section">Catalogue</li>
-<li class="nav-item"><a class="nav-link" asp-area="Admin" asp-controller="Livres" asp-action="Index"><i class="bi bi-book"></i> Livres</a></li>
-*@
+<li class="nav-item"><a class="nav-link @On("Livres")" asp-area="Admin" asp-controller="Livres" asp-action="Index"><i class="bi bi-book"></i> Livres</a></li>
+<li class="nav-item"><a class="nav-link @On("Auteurs")" asp-area="Admin" asp-controller="Auteurs" asp-action="Index"><i class="bi bi-person-lines-fill"></i> Auteurs</a></li>
+<li class="nav-item"><a class="nav-link @On("Categories")" asp-area="Admin" asp-controller="Categories" asp-action="Index"><i class="bi bi-tags"></i> Catégories</a></li>
+<li class="nav-item"><a class="nav-link @On("Avis")" asp-area="Admin" asp-controller="Avis" asp-action="Index"><i class="bi bi-chat-square-text"></i> Avis</a></li>

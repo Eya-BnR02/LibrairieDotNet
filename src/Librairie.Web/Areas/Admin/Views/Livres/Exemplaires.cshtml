@@ -1,0 +1,69 @@
+@using Librairie.Domain.Entities
+@using static Librairie.Web.ViewModels.AffichageCatalogue
+@model ExemplairesViewModel
+@{
+    ViewData["Title"] = "Exemplaires";
+    var louables = Model.Exemplaires.Count(e => e.Etat != EtatExemplaire.HorsService);
+}
+
+<div class="page-header">
+    <div>
+        <h1>Exemplaires</h1>
+        <div class="sub">@Model.Livre.Titre · @Model.Livre.Auteur?.Nom — @louables louable(s) sur @Model.Exemplaires.Count</div>
+    </div>
+    <a class="btn btn-outline-brand" asp-action="Index"><i class="bi bi-arrow-left me-1"></i>Retour aux livres</a>
+</div>
+
+<form asp-action="AjouterExemplaires" method="post" class="card-soft p-3 mb-3 d-flex flex-wrap gap-2 align-items-center">
+    <input type="hidden" name="livreId" value="@Model.Livre.Id" />
+    <label for="nombre" class="form-label mb-0">Ajouter</label>
+    <input id="nombre" name="nombre" type="number" min="1" max="50" value="1" class="form-control" style="width:90px" />
+    <span>exemplaire(s) papier</span>
+    <button type="submit" class="btn btn-brand ms-auto"><i class="bi bi-plus-lg me-1"></i>Ajouter</button>
+</form>
+
+@if (Model.Exemplaires.Count == 0)
+{
+    <div class="card-soft empty-state"><i class="bi bi-stack"></i>Aucun exemplaire : ce livre n'est pas louable en papier.</div>
+}
+else
+{
+    <div class="card-soft p-3 table-responsive">
+        <table class="table align-middle mb-0">
+            <thead><tr><th>Code</th><th>Ajouté le</th><th>État</th><th class="text-end">Actions</th></tr></thead>
+            <tbody>
+                @foreach (var e in Model.Exemplaires)
+                {
+                    <tr>
+                        <td class="fw-semibold">@e.Code</td>
+                        <td>@DateFr(e.DateAjout)</td>
+                        <td><span class="badge-soft @Badge(e.Etat)">@Libelle(e.Etat)</span></td>
+                        <td class="text-end">
+                            <div class="d-inline-flex gap-1 flex-wrap justify-content-end">
+                                <form asp-action="ChangerEtat" method="post" class="d-inline-flex gap-1">
+                                    <input type="hidden" name="id" value="@e.Id" />
+                                    <input type="hidden" name="livreId" value="@Model.Livre.Id" />
+                                    <select name="etat" class="form-select form-select-sm" aria-label="État" style="width:auto">
+                                        @foreach (var s in Enum.GetValues<EtatExemplaire>())
+                                        {
+                                            <option value="@s" selected="@(e.Etat == s)">@Libelle(s)</option>
+                                        }
+                                    </select>
+                                    <button type="submit" class="btn btn-sm btn-outline-brand">OK</button>
+                                </form>
+                                @if (User.IsInRole(Roles.Admin))
+                                {
+                                    <form asp-action="SupprimerExemplaire" method="post" class="d-inline">
+                                        <input type="hidden" name="id" value="@e.Id" />
+                                        <input type="hidden" name="livreId" value="@Model.Livre.Id" />
+                                        <button type="submit" class="btn btn-sm btn-outline-danger" title="Supprimer" onclick="return confirm('Supprimer cet exemplaire définitivement ?');"><i class="bi bi-trash"></i></button>
+                                    </form>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

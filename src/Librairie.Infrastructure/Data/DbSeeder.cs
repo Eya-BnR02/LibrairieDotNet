@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
 
 namespace Librairie.Infrastructure.Data;
 
@@ -25,6 +26,11 @@ public static class DbSeeder
         }
 
         await db.Database.MigrateAsync();
+
+        // Catalogue de démonstration (développement seulement, si le catalogue est vide).
+        var env = sp.GetRequiredService<IHostEnvironment>();
+        if (env.IsDevelopment())
+            await CatalogueSeeder.SeedAsync(db, env.ContentRootPath);
 
         var roleManager = sp.GetRequiredService<RoleManager<IdentityRole>>();
         foreach (var role in Roles.All)

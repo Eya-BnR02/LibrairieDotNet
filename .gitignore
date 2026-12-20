@@ -10,3 +10,6 @@ secrets.json
 appsettings.Local.json
 wwwroot/uploads/
 Publie/
+
+# Livres numériques téléversés (contenu protégé, hors wwwroot)
+App_Data/

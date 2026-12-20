@@ -1,3 +1,8 @@
-@* Fichier du module Catalogue (Sharaf) : ajouter ici les liens publics du menu, par ex. :
-<li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Livres" asp-action="Index">Catalogue</a></li>
-*@
+@* Menu public du module Catalogue (Sharaf) *@
+@{
+    var ctrlNav = ViewContext.RouteData.Values["controller"]?.ToString();
+    var areaNav = ViewContext.RouteData.Values["area"]?.ToString();
+}
+<li class="nav-item">
+    <a class="nav-link @(string.IsNullOrEmpty(areaNav) && (ctrlNav == "Livres" || ctrlNav == "Lecteur") ? "active" : "")" asp-area="" asp-controller="Livres" asp-action="Index">Catalogue</a>
+</li>

@@ -1,0 +1,14 @@
+@model AuteurFormViewModel
+@{ ViewData["Title"] = "Modifier l'auteur"; }
+
+<div class="page-header"><div><h1>Modifier l'auteur</h1></div><a class="btn btn-outline-brand" asp-action="Index"><i class="bi bi-arrow-left me-1"></i>Retour</a></div>
+
+<form asp-action="Modifier" method="post" class="card-soft p-4" style="max-width:640px">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="Id" />
+    <div class="mb-3"><label asp-for="Nom" class="form-label">Nom</label><input asp-for="Nom" class="form-control" maxlength="120" /><span asp-validation-for="Nom" class="text-danger small"></span></div>
+    <div class="mb-3"><label asp-for="Biographie" class="form-label">Biographie</label><textarea asp-for="Biographie" rows="5" class="form-control" maxlength="2000"></textarea><span asp-validation-for="Biographie" class="text-danger small"></span></div>
+    <button type="submit" class="btn btn-brand">Enregistrer</button>
+</form>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
