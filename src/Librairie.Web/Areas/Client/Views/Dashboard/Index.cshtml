@@ -1,3 +1,4 @@
+@model ClientDashboardViewModel
 @{
     ViewData["Title"] = "Mon espace";
     var name = User.Identity?.Name;
@@ -10,28 +11,56 @@
     </div>
 </div>
 
+@if (Model.PenaliteDue > 0)
+{
+    <div class="alert alert-warning">
+        <i class="bi bi-exclamation-triangle me-1"></i>
+        Vous avez une pénalité de retard de <strong>@Model.PenaliteDue.ToString("0.000") DT</strong> à régler au magasin.
+        Tant qu'elle n'est pas réglée, vous ne pouvez pas faire de nouvelle location.
+    </div>
+}
+
 <div class="row g-3 mb-4">
-    <div class="col-md-4">
-        <div class="card-soft stat-tile">
-            <span class="icon-tile"><i class="bi bi-arrow-left-right"></i></span>
-            <div><div class="value">0</div><div class="label">Locations en cours</div></div>
-        </div>
+    <div class="col-md-6 col-xl-3">
+        <a class="text-decoration-none text-reset" asp-area="Client" asp-controller="Locations" asp-action="Index">
+            <div class="card-soft stat-tile">
+                <span class="icon-tile"><i class="bi bi-arrow-left-right"></i></span>
+                <div><div class="value">@Model.LocationsEnCours</div><div class="label">Locations en cours</div></div>
+            </div>
+        </a>
     </div>
-    <div class="col-md-4">
-        <div class="card-soft stat-tile">
-            <span class="icon-tile"><i class="bi bi-bag"></i></span>
-            <div><div class="value">0</div><div class="label">Achats</div></div>
-        </div>
+    <div class="col-md-6 col-xl-3">
+        <a class="text-decoration-none text-reset" asp-area="Client" asp-controller="Locations" asp-action="Index">
+            <div class="card-soft stat-tile">
+                <span class="icon-tile"><i class="bi bi-hourglass-split"></i></span>
+                <div><div class="value">@Model.LocationsEnAttente</div><div class="label">Demandes en attente</div></div>
+            </div>
+        </a>
     </div>
-    <div class="col-md-4">
-        <div class="card-soft stat-tile">
-            <span class="icon-tile"><i class="bi bi-tablet-landscape"></i></span>
-            <div><div class="value">0</div><div class="label">Livres numériques</div></div>
-        </div>
+    <div class="col-md-6 col-xl-3">
+        <a class="text-decoration-none text-reset" asp-area="Client" asp-controller="Commandes" asp-action="Index">
+            <div class="card-soft stat-tile">
+                <span class="icon-tile"><i class="bi bi-bag"></i></span>
+                <div><div class="value">@Model.Commandes</div><div class="label">Commandes</div></div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-6 col-xl-3">
+        <a class="text-decoration-none text-reset" asp-area="Client" asp-controller="MesLectures" asp-action="Index">
+            <div class="card-soft stat-tile">
+                <span class="icon-tile"><i class="bi bi-tablet-landscape"></i></span>
+                <div><div class="value">@Model.LivresNumeriques</div><div class="label">Livres numériques à lire</div></div>
+            </div>
+        </a>
     </div>
 </div>
 
-<div class="card-soft empty-state">
-    <i class="bi bi-journal-bookmark"></i>
-    Vos locations, vos achats et votre bibliothèque numérique apparaîtront ici.
+<div class="card-soft p-4">
+    <h2 class="h5 mb-3">Que voulez-vous faire ?</h2>
+    <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-accent" asp-area="" asp-controller="Livres" asp-action="Index"><i class="bi bi-book me-1"></i>Parcourir le catalogue</a>
+        <a class="btn btn-outline-brand" asp-area="Client" asp-controller="Locations" asp-action="Louer"><i class="bi bi-journal-plus me-1"></i>Louer un livre</a>
+        <a class="btn btn-outline-brand" asp-area="Client" asp-controller="Panier" asp-action="Index"><i class="bi bi-cart me-1"></i>Mon panier</a>
+        <a class="btn btn-outline-brand" asp-area="Client" asp-controller="MesLectures" asp-action="Index"><i class="bi bi-eye me-1"></i>Mes lectures</a>
+    </div>
 </div>

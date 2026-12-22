@@ -7,7 +7,7 @@ public record ArticleLocation(int LivreId, string Titre, string Auteur, FormatLi
 
 /// <summary>
 /// Seul point de contact entre les locations et le catalogue (Sharaf).
-/// EN: the only link with the catalogue module; replace the implementation when it is ready.
+/// EN: the only link with the catalogue module (implemented by CatalogueService).
 /// </summary>
 public interface ICatalogueLocation
 {

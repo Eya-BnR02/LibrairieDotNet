@@ -18,9 +18,9 @@ public static class DependencyInjection
         services.AddScoped<IEmailService, SmtpEmailService>();
         services.AddScoped<ISmsService, ConsoleSmsService>();
 
-        // Chaque module enregistre ses services ici (ex. services.AddScoped<ILocationService, LocationService>();)
+        // Chaque module enregistre ses services ici.
 
-        // Catalogue : le vrai catalogue remplace les deux catalogues provisoires (les classes provisoires restent dans le projet, inutilisées).
+        // Catalogue : une seule classe (CatalogueService) sert les achats (ICatalogueService) et les locations (ICatalogueLocation).
         services.AddScoped<CatalogueService>();
         services.AddScoped<ICatalogueGestion, CatalogueGestionService>();
 

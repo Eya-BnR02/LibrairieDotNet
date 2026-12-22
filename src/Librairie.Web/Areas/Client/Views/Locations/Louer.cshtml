@@ -15,7 +15,7 @@
         var numerique = a.Format == FormatLivre.Numerique;
         <div class="col-md-6 col-xl-4">
             <div class="card-soft p-3 h-100 d-flex flex-column">
-                <div class="fw-semibold">@a.Titre</div>
+                <div class="fw-semibold"><a class="text-reset text-decoration-none" asp-area="" asp-controller="Livres" asp-action="Details" asp-route-id="@a.LivreId">@a.Titre</a></div>
                 <div class="text-muted small">@a.Auteur · @AffichageAchats.Libelle(a.Format)</div>
                 <div class="small my-2">@(numerique ? "Accès immédiat" : $"{o.Disponibles} exemplaire(s) disponible(s)")</div>
 
