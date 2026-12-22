@@ -12,6 +12,28 @@ Librairie mixte : livres papier et numériques, à vendre ou à louer.
 | Dhia Dahmen | Locations (cycle de location, retours, retards, liste d'attente, rappels) |
 | Amine Rebaya | Achats (panier, commandes, paiement, factures) et statistiques admin |
 
+## Comment les modules s'assemblent
+
+```
+                 ┌────────────── Catalogue (Sharaf) ──────────────┐
+                 │  Livre, Auteur, Categorie, Exemplaire, Avis     │
+                 │  CatalogueService : un seul point d'accès       │
+                 └───────┬─────────────────────────┬───────────────┘
+        ICatalogueService│ (prix de vente)         │ICatalogueLocation (stock louable)
+                 ┌───────▼────────┐       ┌────────▼────────┐
+                 │ Achats (Amine) │       │ Locations (Dhia)│
+                 │ panier, factures│      │ retraits, retards│
+                 └───────┬────────┘       └────────┬────────┘
+                         └──── ICatalogueGestion.PeutLireAsync ────┘
+                               (lecteur PDF : livre acheté OU loué en cours)
+```
+
+- Les achats et les locations ne lisent **jamais** directement les tables du catalogue : ils passent par `ICatalogueService` et `ICatalogueLocation`, implémentés tous les deux par `CatalogueService`.
+- Une commande ou une location garde une **copie du titre** (et du prix) : l'historique ne change pas si le livre est modifié ou archivé. Un livre n'est jamais supprimé, il est **archivé**.
+- Le **lecteur PDF** (`/Lecteur`) autorise un client s'il a acheté le livre numérique, ou s'il le loue encore (le module Locations vérifie la date d'échéance).
+- Les **tableaux de bord** (`/Admin` et `/Client`) affichent les chiffres des trois modules.
+- Au premier lancement en développement, 3 livres de démonstration (ids 1, 2 et 3) sont créés, avec leurs exemplaires et un PDF d'essai.
+
 ## Architecture
 
 ```
@@ -44,7 +66,7 @@ dotnet ef migrations add InitialCreate -p src/Librairie.Infrastructure -s src/Li
 dotnet run --project src/Librairie.Web --launch-profile https --no-build
 ```
 
-La migration initiale est créée **une seule fois, par Eya**, puis commitée dans Git. Les autres membres font simplement `git pull` puis `Lancer.bat`.
+Les migrations (`InitialCreate`, `AjoutAchats`, `AjoutLocations`, `AjoutCatalogue`) sont déjà dans Git : il suffit de faire `git pull` puis `Lancer.bat`. La base est créée et mise à jour automatiquement au démarrage.
 
 Au démarrage, l'application applique les migrations, crée les rôles `Admin`, `Employe`, `Client` et, en développement, un compte admin :
 
