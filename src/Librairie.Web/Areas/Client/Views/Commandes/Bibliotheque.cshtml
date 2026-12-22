@@ -21,7 +21,7 @@ else
                 <div class="card-soft p-3">
                     <div class="fw-semibold">@l.Titre</div>
                     <div class="small text-muted">Acheté le @l.Commande!.DateCommande.ToLocalTime().ToString("dd/MM/yyyy")</div>
-                    @* Le bouton « Lire » viendra avec le lecteur du module Catalogue. *@
+                    <a class="btn btn-accent btn-sm mt-2" asp-area="" asp-controller="Lecteur" asp-action="Lire" asp-route-id="@l.LivreId"><i class="bi bi-eye me-1"></i>Lire en ligne</a>
                 </div>
             </div>
         }

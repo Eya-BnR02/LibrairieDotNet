@@ -7,7 +7,7 @@ public record ArticleCatalogue(int LivreId, string Titre, string Auteur, FormatL
 
 /// <summary>
 /// Le seul point de contact entre les achats et le catalogue.
-/// Quand le module Catalogue sera prêt, il suffit d'écrire une nouvelle implémentation.
+/// Implémentation : CatalogueService (module Catalogue).
 /// </summary>
 public interface ICatalogueService
 {

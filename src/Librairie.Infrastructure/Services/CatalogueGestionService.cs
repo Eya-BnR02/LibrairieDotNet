@@ -63,7 +63,7 @@ public class CatalogueGestionService : ICatalogueGestion
         q = r.Tri switch
         {
             "titre" => q.OrderBy(l => l.Titre),
-            "prix" => q.OrderBy(l => l.PrixPapier ?? l.PrixNumerique ?? decimal.MaxValue).ThenBy(l => l.Titre),
+            "prix" => q.OrderBy(l => l.PrixPapier ?? l.PrixNumerique ?? 1_000_000m).ThenBy(l => l.Titre),
             "note" => q.OrderByDescending(l => l.Avis.Average(x => (double?)x.Note) ?? 0).ThenBy(l => l.Titre),
             _ => q.OrderByDescending(l => l.DateAjout).ThenBy(l => l.Titre)
         };

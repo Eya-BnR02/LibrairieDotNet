@@ -10,7 +10,78 @@
     </div>
 </div>
 
+<h2 class="h6 text-uppercase text-muted mb-2">À traiter</h2>
 <div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <a class="text-decoration-none text-reset" asp-area="Admin" asp-controller="Locations" asp-action="Index" asp-route-statut="Demandee">
+            <div class="card-soft stat-tile">
+                <span class="icon-tile"><i class="bi bi-inbox"></i></span>
+                <div><div class="value">@Model.LocationsADemander</div><div class="label">Demandes de location à valider</div></div>
+            </div>
+        </a>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <a class="text-decoration-none text-reset" asp-area="Admin" asp-controller="Locations" asp-action="Index" asp-route-statut="Validee">
+            <div class="card-soft stat-tile">
+                <span class="icon-tile"><i class="bi bi-box-seam"></i></span>
+                <div><div class="value">@Model.LocationsARetirer</div><div class="label">Locations à remettre au client</div></div>
+            </div>
+        </a>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <a class="text-decoration-none text-reset" asp-area="Admin" asp-controller="Locations" asp-action="Index" asp-route-statut="EnRetard">
+            <div class="card-soft stat-tile">
+                <span class="icon-tile"><i class="bi bi-exclamation-triangle"></i></span>
+                <div><div class="value">@Model.LocationsEnRetard</div><div class="label">Locations en retard</div></div>
+            </div>
+        </a>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <a class="text-decoration-none text-reset" asp-area="Admin" asp-controller="Commandes" asp-action="Index">
+            <div class="card-soft stat-tile">
+                <span class="icon-tile"><i class="bi bi-bag"></i></span>
+                <div><div class="value">@Model.CommandesATraiter</div><div class="label">Commandes à traiter</div></div>
+            </div>
+        </a>
+    </div>
+</div>
+
+<h2 class="h6 text-uppercase text-muted mb-2">Catalogue et activité</h2>
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <a class="text-decoration-none text-reset" asp-area="Admin" asp-controller="Livres" asp-action="Index">
+            <div class="card-soft stat-tile">
+                <span class="icon-tile"><i class="bi bi-book"></i></span>
+                <div><div class="value">@Model.LivresActifs</div><div class="label">Livres au catalogue</div></div>
+            </div>
+        </a>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="card-soft stat-tile">
+            <span class="icon-tile"><i class="bi bi-collection"></i></span>
+            <div><div class="value">@Model.ExemplairesLouables</div><div class="label">Exemplaires papier louables</div></div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <a class="text-decoration-none text-reset" asp-area="Admin" asp-controller="Locations" asp-action="Index" asp-route-statut="EnCours">
+            <div class="card-soft stat-tile">
+                <span class="icon-tile"><i class="bi bi-arrow-left-right"></i></span>
+                <div><div class="value">@Model.LocationsEnCours</div><div class="label">Locations en cours</div></div>
+            </div>
+        </a>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <a class="text-decoration-none text-reset" asp-area="Admin" asp-controller="Avis" asp-action="Index">
+            <div class="card-soft stat-tile">
+                <span class="icon-tile"><i class="bi bi-chat-square-text"></i></span>
+                <div><div class="value">@Model.NbAvis</div><div class="label">Avis clients</div></div>
+            </div>
+        </a>
+    </div>
+</div>
+
+<h2 class="h6 text-uppercase text-muted mb-2">Utilisateurs</h2>
+<div class="row g-3">
     <div class="col-sm-6 col-xl-4">
         <div class="card-soft stat-tile">
             <span class="icon-tile"><i class="bi bi-people"></i></span>
@@ -29,10 +100,4 @@
             <div><div class="value">@Model.Employes</div><div class="label">Employés</div></div>
         </div>
     </div>
-</div>
-
-<div class="card-soft empty-state">
-    <i class="bi bi-bar-chart"></i>
-    Les statistiques des livres, des locations et des ventes apparaîtront ici,<br />
-    au fur et à mesure que chaque module sera développé.
 </div>

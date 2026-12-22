@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Librairie.Infrastructure.Services;
 
 /// <summary>
-/// Catalogue réel : remplace CatalogueProvisoire (achats) et CatalogueLocationProvisoire (locations).
+/// Catalogue réel du module Catalogue : il alimente les achats et les locations.
 /// Une seule classe, deux contrats : ICatalogueService (prix de vente) et ICatalogueLocation (stock louable).
 /// </summary>
 public class CatalogueService : ICatalogueService, ICatalogueLocation
@@ -23,7 +23,8 @@ public class CatalogueService : ICatalogueService, ICatalogueLocation
     {
         var q = _db.Livres.AsNoTracking().Where(l => l.EstActif);
         if (livreId is int id) q = q.Where(l => l.Id == id);
-        return q.Select(l => new Ligne(l.Id, l.Titre, l.Auteur!.Nom, l.PrixPapier, l.PrixNumerique,
+        // Tri AVANT la projection : EF Core ne sait pas toujours trier sur les membres d'un record construit par constructeur.
+        return q.OrderBy(l => l.Titre).Select(l => new Ligne(l.Id, l.Titre, l.Auteur!.Nom, l.PrixPapier, l.PrixNumerique,
             l.FichierNumerique != null, l.LouableNumerique,
             l.Exemplaires.Count(e => e.Etat != EtatExemplaire.HorsService), l.Exemplaires.Count()));
     }
@@ -39,7 +40,7 @@ public class CatalogueService : ICatalogueService, ICatalogueLocation
     }
 
     async Task<IReadOnlyList<ArticleCatalogue>> ICatalogueService.ListerAsync() =>
-        (await Lignes().OrderBy(l => l.Titre).ToListAsync()).SelectMany(VersVente).ToList();
+        (await Lignes().ToListAsync()).SelectMany(VersVente).ToList();
 
     async Task<ArticleCatalogue?> ICatalogueService.TrouverAsync(int livreId, FormatLivre format)
     {
@@ -58,7 +59,7 @@ public class CatalogueService : ICatalogueService, ICatalogueLocation
     }
 
     async Task<IReadOnlyList<ArticleLocation>> ICatalogueLocation.ListerAsync() =>
-        (await Lignes().OrderBy(l => l.Titre).ToListAsync()).SelectMany(VersLocation).ToList();
+        (await Lignes().ToListAsync()).SelectMany(VersLocation).ToList();
 
     async Task<ArticleLocation?> ICatalogueLocation.TrouverAsync(int livreId, FormatLivre format)
     {
