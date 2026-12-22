@@ -1,0 +1,45 @@
+@using Librairie.Application.Interfaces
+@using static Librairie.Web.ViewModels.AffichageCatalogue
+@model List<LectureNumerique>
+@{ ViewData["Title"] = "Mes lectures"; }
+<partial name="_CatalogueStyles" />
+
+<div class="page-header">
+    <div><h1>Mes lectures</h1><div class="sub">Livres numériques achetés ou loués, à lire en ligne.</div></div>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="card-soft empty-state"><i class="bi bi-tablet-landscape"></i>Aucun livre numérique à lire pour le moment.
+        <div class="mt-3"><a class="btn btn-brand btn-sm" asp-area="" asp-controller="Livres" asp-action="Index" asp-route-format="Numerique">Voir les livres numériques</a></div>
+    </div>
+}
+else
+{
+    <div class="row g-3">
+        @foreach (var x in Model)
+        {
+            <div class="col-md-6 col-xl-4">
+                <div class="card-soft p-3 h-100 d-flex gap-3">
+                    @if (x.Livre.Couverture is not null)
+                    {
+                        <img class="couv couv-sm" src="~/uploads/couvertures/@x.Livre.Couverture" alt="" />
+                    }
+                    else
+                    {
+                        <div class="couv couv-sm"><i class="bi bi-book"></i></div>
+                    }
+                    <div class="d-flex flex-column flex-grow-1">
+                        <div class="fw-semibold lh-sm">@x.Livre.Titre</div>
+                        <div class="text-muted small">@x.Livre.Auteur?.Nom</div>
+                        <div class="small my-1">
+                            @if (x.Achete) { <span class="badge-soft ok">Acheté · accès permanent</span> }
+                            else { <span class="badge-soft gold">Loué · jusqu'au @(x.Echeance is DateTime d ? DateFr(d) : "–")</span> }
+                        </div>
+                        <a class="btn btn-accent btn-sm mt-auto align-self-start" asp-area="" asp-controller="Lecteur" asp-action="Lire" asp-route-id="@x.Livre.Id"><i class="bi bi-eye me-1"></i>Lire</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
